@@ -109,3 +109,6 @@ Test: if someone reads only the title, do they know what the data says? "Climate
 
 ## Newsletter feed (required for every new dashboard)
 After the dashboard is final, run `python3 tools/build_feed.py` and commit `feed.xml`. Buttondown watches https://nafiulazim.com/feed.xml and emails each new dashboard (headline as subject, the 3 key takeaways and the link) to all subscribers once it is live on main. Never edit old feed items' links (that could resend them).
+
+## Search engines (required for every new dashboard)
+After the dashboard is final, run `python3 tools/build_seo.py` and commit the result. It updates sitemap.xml, robots.txt and the JSON-LD structured data (Article + Dataset) on the homepage and every dashboard. Every dashboard also needs a specific <meta name="description"> (finding + topic + "interactive dashboard", under ~160 characters) and plain-language words people search for (e.g. "child stunting", "climate finance") in the headline, intro and chart titles.
