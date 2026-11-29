@@ -112,3 +112,13 @@ After the dashboard is final, run `python3 tools/build_feed.py` and commit `feed
 
 ## Search engines (required for every new dashboard)
 After the dashboard is final, run `python3 tools/build_seo.py` and commit the result. It updates sitemap.xml, robots.txt and the JSON-LD structured data (Article + Dataset) on the homepage and every dashboard. Every dashboard also needs a specific <meta name="description"> (finding + topic + "interactive dashboard", under ~160 characters) and plain-language words people search for (e.g. "child stunting", "climate finance") in the headline, intro and chart titles.
+
+## Rank for searches (required for every new dashboard)
+Goal: when people search for the topic of a dashboard, it should appear as high as possible. For every dashboard:
+1. KEYWORD: before writing, pick ONE main search phrase people actually use (plain words, e.g. "child stunting 2024", "climate finance low income countries", "femicide statistics 2025") plus 2-3 related phrases. Check what Google suggests (WebSearch) and choose specific long-tail phrases over broad ones. Record them in the PR description.
+3. <title>: "<Topic keyword>: <finding with number> · Nafiul Azim" (main keyword first, ideally under ~65 characters before " · Nafiul Azim").
+4. Use the main phrase naturally in the h1 or intro paragraph, the meta description, at least one h2 chart title, and the og:image:alt. Use related phrases in other chart titles and takeaways. Write for people first; never stuff keywords.
+5. Folder slug uses the main keyword words (e.g. 2026-12-02-hiv-funding-gap).
+6. Link to 1-2 related earlier dashboards in the text where relevant (the "Keep exploring" section does this automatically too).
+7. Run tools/build_seo.py (sitemap + structured data).
+After publishing, nothing else is needed: Google re-reads the sitemap. Every 1st and 15th Nafiul shares Search Console screenshots; use them to improve titles of pages that get impressions but few clicks.
