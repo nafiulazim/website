@@ -97,17 +97,30 @@ document.addEventListener("click", (e) => {
   });
 })();
 
-/* "Read next" link after the last chart, just above the "Take it with you" downloads */
+/* "Read next" link after the last chart, just above the "Take it with you" downloads.
+   Remembers (in this browser only) which dashboards the reader has opened, and always suggests
+   the best-matching dashboard they have NOT opened yet; if they have seen them all, the one seen longest ago. */
 (() => {
   const rel = document.querySelector("[data-related]"); if (!rel || document.querySelector(".read-next")) return;
   const anchor = document.querySelector(".reuse")?.closest("section") || document.querySelector("[data-subscribe]") || rel;
   const me = rel.dataset.related, list = window.DDW || [];
   const self = list.find((d) => d.url === me); if (!self) return;
+  const KEY = "ddw-seen";
+  let seen = {};
+  try { seen = JSON.parse(localStorage.getItem(KEY) || "{}") || {}; } catch (e) { seen = {}; }
+  seen[me] = Date.now();
+  try { localStorage.setItem(KEY, JSON.stringify(seen)); } catch (e) {}
   const mine = [self.topic, ...(self.also || [])];
   const score = (d) => (d.topic === self.topic ? 3 : 0) + (d.also || []).concat(d.topic).filter((t) => mine.includes(t)).length;
-  const next = list.filter((d) => d.url !== me).sort((a, b) => score(b) - score(a) || (a.date < b.date ? 1 : -1))[0]; if (!next) return;
+  const others = list.filter((d) => d.url !== me);
+  const unseen = others.filter((d) => !seen[d.url]);
+  const next = unseen.length
+    ? unseen.sort((a, b) => score(b) - score(a) || (a.date < b.date ? 1 : -1))[0]
+    : others.sort((a, b) => (seen[a.url] || 0) - (seen[b.url] || 0))[0];
+  if (!next) return;
+  const label = !unseen.length ? "Revisit" : score(next) > 0 ? "Related dashboard" : "Read next";
   const e = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
   const sec = document.createElement("section"); sec.className = "tight gut rn-sec";
-  sec.innerHTML = `<div class="wrap"><a class="read-next t-${next.topic}" href="${next.url}"><span class="rn-lab">${score(next) > 0 ? "Related dashboard" : "Read next"}</span><span class="rn-t">${e(next.title)}</span><span class="rn-go" aria-hidden="true">→</span></a></div>`;
+  sec.innerHTML = `<div class="wrap"><a class="read-next t-${next.topic}" href="${next.url}"><span class="rn-lab">${label}</span><span class="rn-t">${e(next.title)}</span><span class="rn-go" aria-hidden="true">→</span></a></div>`;
   anchor.parentNode.insertBefore(sec, anchor);
 })();

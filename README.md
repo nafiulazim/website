@@ -124,4 +124,4 @@ Goal: when people search for the topic of a dashboard, it should appear as high 
 After publishing, nothing else is needed: Google re-reads the sitemap. Every 1st and 15th Nafiul shares Search Console screenshots; use them to improve titles of pages that get impressions but few clicks.
 
 ## Read-next link
-dashboards.js adds a "Related dashboard" link after the last chart, just above the "Take it with you" download section, automatically (best match by topic from window.DDW). It only needs the new dashboard registered at the top of window.DDW and the page to have the .takeaways box and the data-related section.
+dashboards.js adds a "Related dashboard" link after the last chart, just above the "Take it with you" download section, automatically (best topic match among dashboards this reader has NOT opened yet, remembered in localStorage "ddw-seen"; if all are seen, the one seen longest ago). It only needs the new dashboard registered at the top of window.DDW and the page to have the .takeaways box and the data-related section.
