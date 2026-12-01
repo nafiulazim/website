@@ -96,3 +96,20 @@ document.addEventListener("click", (e) => {
     p.querySelector("h2,h3").appendChild(a);
   });
 })();
+
+/* "Read next" link right after the key takeaways (where readers actually look) */
+(() => {
+  const rel = document.querySelector("[data-related]"), tk = document.querySelector(".takeaways");
+  if (!rel || !tk || tk.querySelector(".read-next")) return;
+  const me = rel.dataset.related, list = window.DDW || [], T = window.DDW_TOPICS;
+  const self = list.find((d) => d.url === me); if (!self) return;
+  const mine = [self.topic, ...(self.also || [])];
+  const score = (d) => (d.topic === self.topic ? 3 : 0) + (d.also || []).concat(d.topic).filter((t) => mine.includes(t)).length;
+  const others = list.filter((d) => d.url !== me).sort((a, b) => score(b) - score(a) || (a.date < b.date ? 1 : -1));
+  const next = others[0]; if (!next) return;
+  const e = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const a = document.createElement("a");
+  a.className = "read-next t-" + next.topic; a.href = next.url;
+  a.innerHTML = `<span class="rn-lab">${score(next) > 0 ? "Related dashboard" : "Read next"}</span><span class="rn-t">${e(next.title)}</span><span class="rn-go" aria-hidden="true">→</span>`;
+  tk.appendChild(a);
+})();

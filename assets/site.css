@@ -337,3 +337,8 @@ body:has(.hero),body:has(.d-hero){background:linear-gradient(#131c2c 0 220px,var
 .nav>.wrap{background:rgba(22,31,48,.94)!important}
 /* Performance (LCP): content in the first screen is painted immediately, no fade/blur-in */
 .hero .reveal,.d-hero .reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
+.read-next{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:16px;padding:12px 16px;border-radius:12px;border:1px solid var(--line-2);background:rgba(var(--w),.03);text-decoration:none;color:var(--fg);transition:border-color .2s,transform .2s}
+.read-next:hover{border-color:var(--tc,var(--teal));transform:translateY(-1px)}
+.rn-lab{font:600 11px var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--tc,var(--teal))}
+.rn-t{flex:1 1 220px;font-weight:600;font-size:15px;line-height:1.35}
+.rn-go{color:var(--tc,var(--teal));font-weight:700}
