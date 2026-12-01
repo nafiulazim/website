@@ -335,3 +335,5 @@ a.byline{text-decoration:none;color:inherit}
 body:has(.hero),body:has(.d-hero){background:linear-gradient(#131c2c 0 220px,var(--ink) 220px)}
 .hero,.d-hero{box-shadow:0 -400px 0 0 #131c2c}
 .nav>.wrap{background:rgba(22,31,48,.94)!important}
+/* Performance (LCP): content in the first screen is painted immediately, no fade/blur-in */
+.hero .reveal,.d-hero .reveal{opacity:1!important;transform:none!important;filter:none!important;transition:none!important}
