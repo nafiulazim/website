@@ -28,7 +28,12 @@ def rendered_tips(slug):
         async with async_playwright() as p:
             b=await p.chromium.launch();pg=await b.new_page()
             await pg.goto(f'http://127.0.0.1:{srv.server_port}/devdataweekly/issues/{slug}/');await pg.wait_for_timeout(1200)
-            r=await pg.evaluate("[...document.querySelectorAll('[data-tip]')].map(e=>e.dataset.tip+(e.dataset.src?'':' @@NOSRC'))");await b.close();return r
+            js="[...document.querySelectorAll('[data-tip]')].map(e=>e.dataset.tip+(e.dataset.src?'':' @@NOSRC'))"
+            r=await pg.evaluate(js)
+            # also collect tips shown in every filter/sort state (pill buttons)
+            for i in range(await pg.locator('button.fpill').count()):
+                await pg.locator('button.fpill').nth(i).click();await pg.wait_for_timeout(150);r+=await pg.evaluate(js)
+            await b.close();return r
     r=asyncio.run(go());srv.shutdown()
     for t in r:
         if t.endswith('@@NOSRC'): print('  ✗ rendered data-tip without data-src:',t[:80])

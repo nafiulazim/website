@@ -11,6 +11,8 @@ window.DDW_TOPICS = {
 };
 window.DDW_REGIONS = { global: "Global", asiapac: "Asia-Pacific", africa: "Africa", mena: "Middle East & North Africa", latam: "Latin America & Caribbean", europe: "Europe" };
 window.DDW = [
+  { n: 6, title: "HIV funding fell to $17.6B in 2025, $4.3B short of need.", url: "/devdataweekly/issues/2026-12-02-hiv-funding-gap/", date: "2026-12-02",
+    topic: "health", also: ["gender", "finance"], region: "global", summary: "The HIV funding gap, infections and deaths since 2010, 95-95-95 by group, and rising regions." },
   { n: 5, title: "Partners or relatives killed 47,000 women and girls in 2025.", url: "/devdataweekly/issues/2026-11-27-gender-based-violence/", date: "2026-11-27",
     topic: "gender", also: ["health"], region: "global", summary: "Femicide by region, partner and sexual violence, and how few survivors reach the police." },
   { n: 4, title: "150.2M young children are stunted. In Africa, the number is still rising.", url: "/devdataweekly/issues/2026-11-18-child-malnutrition/", date: "2026-11-18",
