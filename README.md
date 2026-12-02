@@ -126,3 +126,6 @@ After publishing, nothing else is needed: Google re-reads the sitemap. Every 1st
 
 ## Read-next link
 dashboards.js adds a "Related dashboard" link after the last chart, just above the "Take it with you" download section, automatically (best topic match among dashboards this reader has NOT opened yet, remembered in localStorage "ddw-seen"; if all are seen, the one seen longest ago). It only needs the new dashboard registered at the top of window.DDW and the page to have the .takeaways box and the data-related section.
+
+## Homepage cards layout
+The featured (first, full-width) card style applies only when no theme filter is active (`.cards:not(.filtered)>.card:first-child`). When a filter is on, every card uses the normal layout, so the newest dashboard never gets squeezed. Keep this selector when editing card styles.
