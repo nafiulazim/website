@@ -11,6 +11,8 @@ window.DDW_TOPICS = {
 };
 window.DDW_REGIONS = { global: "Global", asiapac: "Asia-Pacific", africa: "Africa", mena: "Middle East & North Africa", latam: "Latin America & Caribbean", europe: "Europe" };
 window.DDW = [
+  { n: 7, title: "2027 aid appeal: $37B for 148M people. 35% went unreached in 2026.", url: "/devdataweekly/issues/2026-12-09-global-humanitarian-overview-2027/", date: "2026-12-09",
+    topic: "humanitarian", also: ["health", "gender"], region: "global", summary: "234M in need, the $37B appeal by region, who went unreached in 2026, and cuts to health and GBV services." },
   { n: 6, title: "HIV funding fell to $17.6B in 2025, $4.3B short of need.", url: "/devdataweekly/issues/2026-12-02-hiv-funding-gap/", date: "2026-12-02",
     topic: "health", also: ["gender", "finance"], region: "global", summary: "The HIV funding gap, infections and deaths since 2010, 95-95-95 by group, and rising regions." },
   { n: 5, title: "Partners or relatives killed 47,000 women and girls in 2025.", url: "/devdataweekly/issues/2026-11-27-gender-based-violence/", date: "2026-11-27",

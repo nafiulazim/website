@@ -1,0 +1,472 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Global Humanitarian Overview 2027: $37B for 148M people · Nafiul Azim</title>
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/assets/icons/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="description" content="The Global Humanitarian Overview 2027 asks $37 billion for 148 million people; 35% of those targeted in 2026 went unreached. Interactive dashboard.">
+<meta property="og:title" content="Humanitarian appeal 2027: $37 billion for 148 million people; 35% unreached in 2026">
+<meta property="og:description" content="234 million people will need aid in 2027. Who the UN-coordinated plans target, where the money is needed by region, who went unreached in 2026, and the cuts to health and GBV services. Dev Data Weekly #07.">
+<meta property="og:url" content="https://nafiulazim.com/devdataweekly/issues/2026-12-09-global-humanitarian-overview-2027/">
+<link rel="canonical" href="https://nafiulazim.com/devdataweekly/issues/2026-12-09-global-humanitarian-overview-2027/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nafiul Azim · Dev Data Weekly">
+<meta property="og:image" content="https://nafiulazim.com/devdataweekly/issues/2026-12-09-global-humanitarian-overview-2027/og.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="2400"><meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Dev Data Weekly #07, Global Humanitarian Overview 2027: a funnel chart showing 234 million people in need in 2027, 148 million targeted with a $37 billion appeal, and 108 million prioritized with $28 billion. Source: OCHA.">
+<meta property="article:author" content="Nafiul Azim">
+<meta name="author" content="Nafiul Azim">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Humanitarian appeal 2027: $37 billion for 148 million people; 35% unreached in 2026">
+<meta name="twitter:description" content="An interactive first look at the Global Humanitarian Overview 2027: people in need, the $37 billion appeal by region, and 2026 cuts to health and GBV services. Dev Data Weekly #07 by Nafiul Azim.">
+<meta name="twitter:image" content="https://nafiulazim.com/devdataweekly/issues/2026-12-09-global-humanitarian-overview-2027/og.jpg">
+<meta name="theme-color" content="#131c2c">
+<script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")})()</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=34">
+<style>
+/* Issue 07 · Global Humanitarian Overview 2027 — accent: magenta. Layout: full-width funnel lead (2026 ghost outlines) + year-on-year stat strip → full-width treemap with metric filter + ranked legend → split: 100-dot waffle (2026 reach) | stacked bars (health facilities) → 3×2 scorecard grid (women and girls) → full-width dumbbell (Ebola speed) with side stats */
+:root{--issue-d:#ff7ac6;--issue-d-rgb:255,122,198;--issue:#b0337d;--issue-rgb:176,51,125;--on-issue:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--issue:#ff7ac6;--issue-rgb:255,122,198;--on-issue:#0b1322}}
+:root[data-theme="dark"]{--issue:#ff7ac6;--issue-rgb:255,122,198;--on-issue:#0b1322}
+.d-hero{padding-block:clamp(48px,8vw,96px) 24px}
+.d-hero .wrap{display:grid;gap:20px}
+.crumbs{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.crumbs a{text-decoration:none;color:var(--muted)} .crumbs a:hover{color:var(--issue)}
+.d-hero h1{font-size:clamp(32px,5.2vw,64px);max-width:22ch}
+.d-hero h1 em{font-style:italic;color:var(--issue)}
+.metaline{display:flex;flex-wrap:wrap;gap:10px}
+.hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding-top:6px}
+section.tight{padding-block:clamp(28px,5vw,56px)}
+.eyebrow{color:var(--issue)}
+.ph{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:18px}
+.ph h2{margin-top:8px;font-size:clamp(26px,3.4vw,40px)}
+.ph p{margin:4px 0 0;color:var(--muted);font-size:14px;max-width:70ch}
+.chip{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid rgba(var(--issue-rgb),.4);color:var(--issue);background:rgba(var(--issue-rgb),.08)}
+.sources ol{margin:0;padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:6px}
+.sources a{color:var(--issue)}
+.note{font-size:13px;color:var(--dim);margin:14px 0 0}
+.note a{color:var(--issue)}
+[data-tip]{cursor:help}
+.u{text-decoration:underline dotted;text-underline-offset:4px}
+h3.h3s{font-size:20px;margin:8px 0 4px}
+.subp{margin:0 0 16px;color:var(--muted);font-size:14px}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted);margin-top:14px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+
+/* A · funnel lead */
+.fun{display:grid;gap:10px}
+.ft{display:grid;grid-template-columns:minmax(150px,210px) minmax(0,1fr);gap:16px;align-items:center}
+.ft .lb{font-size:14px;color:var(--muted);line-height:1.3}
+.ft .lb b{display:block;font-size:16px;color:var(--fg)}
+.ft .lb span{font-family:var(--mono);font-size:12px;color:var(--issue)}
+.ft .tr .bar{height:clamp(54px,6vw,68px)}
+.ft .bar{position:relative;margin-inline:auto;border-radius:10px;background:var(--issue);color:var(--on-issue);display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:clamp(17px,2.2vw,26px);letter-spacing:-.02em;white-space:nowrap;transition:filter .2s}
+.ft:nth-child(1) .bar{background:rgba(var(--issue-rgb),.42);color:var(--fg)}
+.ft:nth-child(2) .bar{background:rgba(var(--issue-rgb),.72)}
+.ft .gh{height:10px;margin:6px auto 0;border-radius:5px;border:2px dashed rgba(var(--w),.5);box-sizing:border-box}
+.ft .bar:hover,.ft .bar:focus-visible,.ft .gh:hover,.ft .gh:focus-visible{filter:brightness(1.1);outline:none}
+.ft .bar:focus-visible,.ft .gh:focus-visible{box-shadow:0 0 0 2px var(--fg)}
+@media (max-width:640px){.ft{grid-template-columns:1fr;gap:6px}.ft .lb b{display:inline;margin-right:6px}}
+.js [data-anim] .ft .bar{transform:scaleX(0);transition:transform 1s var(--ease)}
+.js [data-anim].in .ft .bar{transform:none}
+.yoy{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:22px;padding-top:18px;border-top:1px solid var(--line)}
+@media (max-width:900px){.yoy{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:420px){.yoy{grid-template-columns:1fr}}
+.yoy>div{padding:12px 14px;border-radius:12px;border:1px solid var(--line);display:grid;gap:4px}
+.yoy .k{font-family:var(--mono);font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--dim)}
+.yoy .v{font-family:var(--display);font-size:20px;font-weight:800;letter-spacing:-.02em}
+.yoy .v s{text-decoration:none;color:var(--muted);font-weight:700}
+.yoy .d{font-size:13px;color:var(--issue);font-weight:600}
+
+/* B · treemap with metric filter */
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.fpill.on{background:var(--issue);border-color:var(--issue);color:var(--on-issue)}
+.fstat{font-size:13px;color:var(--dim);margin:0 0 12px}
+.tmwrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(230px,300px);gap:clamp(16px,3vw,32px)}
+@media (max-width:900px){.tmwrap{grid-template-columns:1fr}}
+.tm{position:relative;height:clamp(300px,42vw,440px);border-radius:12px;overflow:hidden}
+.tm .tile{position:absolute;box-sizing:border-box;border:2px solid var(--ink-2,#fff);border-radius:10px;background:var(--issue);color:var(--on-issue);padding:10px 12px;overflow:hidden;transition:left .6s var(--ease),top .6s var(--ease),width .6s var(--ease),height .6s var(--ease),filter .2s}
+.tm .tile:nth-child(2n){background:rgba(var(--issue-rgb),.8)}
+.tm .tile:hover,.tm .tile:focus-visible{filter:brightness(1.12);outline:none}
+.tm .tile:focus-visible{box-shadow:inset 0 0 0 3px var(--fg)}
+.tm .tile b{display:block;font-family:var(--display);font-weight:800;font-size:clamp(18px,2.4vw,30px);letter-spacing:-.02em;line-height:1.05}
+.tm .tile span{display:block;font-size:13px;font-weight:600;line-height:1.2;margin-top:3px}
+.tm .tile.small{padding:7px 8px}.tm .tile.small b{font-size:15px}.tm .tile.small span{font-size:11px}
+.tm .tile.bare b,.tm .tile.bare span{visibility:hidden}
+.tml{list-style:none;margin:0;padding:0;display:grid;gap:6px;align-content:start}
+.tml li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:baseline;padding:9px 12px;border-radius:10px;border:1px solid var(--line);font-size:14px}
+.tml li b{font-family:var(--display);font-size:16px;font-variant-numeric:tabular-nums}
+.tml li small{display:block;color:var(--dim);font-size:12px}
+.tml li:hover,.tml li:focus-visible{border-color:var(--issue);outline:none}
+.big5{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.big5 span{font-size:13px;padding:6px 12px;border-radius:999px;border:1px solid rgba(var(--issue-rgb),.35);background:rgba(var(--issue-rgb),.06)}
+.big5 span b{color:var(--issue);font-family:var(--display)}
+
+/* C · waffle + stacked bars */
+.split{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:16px}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+.waf{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:clamp(4px,1vw,8px);max-width:400px}
+.waf i{aspect-ratio:1;border-radius:50%;background:var(--issue);transition:transform .2s}
+.waf i.un{background:transparent;border:2px solid rgba(var(--w),.42)}
+.waf i:hover{transform:scale(1.18)}
+.js [data-anim] .waf i{opacity:0;transform:scale(.4);transition:opacity .4s,transform .4s}
+.js [data-anim].in .waf i{opacity:1;transform:none}
+.wafrow{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:20px;align-items:center}
+@media (max-width:560px){.wafrow{grid-template-columns:1fr}}
+.wafs{display:grid;gap:12px}
+.wafs div{border-radius:10px;padding:4px 2px}
+.wafs b{display:block;font-family:var(--display);font-size:34px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.wafs .r b{color:var(--issue)}
+.wafs span{font-size:14px;color:var(--muted)}
+.prio{margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+.prio p{margin:0 0 8px;font-size:14px;color:var(--muted)}
+.pbar{display:flex;height:30px;border-radius:8px;overflow:hidden}
+.pbar>div{display:flex;align-items:center;padding:0 10px;font-family:var(--display);font-weight:800;font-size:14px;white-space:nowrap}
+.pbar .r{background:var(--issue);color:var(--on-issue)}
+.pbar .n{background:rgba(var(--w),.08);color:var(--fg);justify-content:flex-end;box-shadow:inset 0 0 0 2px rgba(var(--w),.3)}
+.pbar>div:hover,.pbar>div:focus-visible{filter:brightness(1.1);outline:none}
+.sbars{display:grid;gap:18px;margin-top:4px}
+.sbr{display:grid;gap:6px}
+.sbr .yl{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted)}
+.sbr .yl b{font-family:var(--display);font-size:18px;color:var(--fg)}
+.sbr .trk{display:flex;height:38px;border-radius:8px;overflow:hidden;background:rgba(var(--w),.04)}
+.sbr .trk>div{display:flex;align-items:center;padding:0 10px;font-family:var(--display);font-weight:800;font-size:15px;white-space:nowrap;transition:filter .2s}
+.sbr .s{background:var(--issue);color:var(--on-issue)}
+.sbr .a{background:rgba(var(--issue-rgb),.28);color:var(--fg)}
+.sbr .trk>div:hover,.sbr .trk>div:focus-visible{filter:brightness(1.1);outline:none}
+.sbr .trk>div:focus-visible{box-shadow:inset 0 0 0 2px var(--fg)}
+.js [data-anim] .sbr .trk{transform:scaleX(0);transform-origin:left;transition:transform 1s var(--ease)}
+.js [data-anim].in .sbr .trk{transform:none}
+
+/* D · scorecard grid */
+.scg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media (max-width:980px){.scg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.scg{grid-template-columns:1fr}}
+.sc{display:grid;gap:8px;align-content:start}
+.sc .n{font-family:var(--display);font-size:clamp(40px,4.6vw,56px);font-weight:800;letter-spacing:-.045em;line-height:.95;color:var(--issue);justify-self:start;border-radius:8px}
+.sc p{margin:0;color:var(--muted);font-size:15px}
+.sc .k{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim)}
+.mb{display:grid;gap:10px;margin-top:4px}
+.mbr{display:grid;grid-template-columns:92px minmax(0,1fr) 44px;gap:10px;align-items:center;font-size:14px;border-radius:8px}
+.mbr .t{height:16px;border-radius:5px;background:rgba(var(--w),.07);overflow:hidden}
+.mbr .t i{display:block;height:100%;background:var(--issue);border-radius:5px}
+.mbr b{font-family:var(--display);font-size:17px;text-align:right}
+.mbr:hover .t i,.mbr:focus-visible .t i{filter:brightness(1.12)}
+.mbr:focus-visible{outline:2px solid var(--issue);outline-offset:3px}
+
+/* E · dumbbell */
+.db-wrap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(220px,1fr);gap:clamp(20px,4vw,44px);align-items:center}
+@media (max-width:900px){.db-wrap{grid-template-columns:1fr}}
+.db{position:relative;height:56px;margin:8px 12px 0}
+.db .ax{position:absolute;left:0;right:0;top:50%;border-top:2px solid var(--line-2)}
+.db .seg{position:absolute;top:calc(50% - 4px);height:8px;background:linear-gradient(90deg,var(--issue),rgba(var(--w),.35));border-radius:4px}
+.db .pt{position:absolute;top:50%;width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;transition:transform .2s}
+.db .pt.a{background:var(--issue);box-shadow:0 0 0 4px rgba(var(--issue-rgb),.22)}
+.db .pt.b{background:var(--ink-2,#fff);border:3px solid rgba(var(--w),.55)}
+.db .pt:hover,.db .pt:focus-visible{transform:scale(1.15);outline:none}
+.dbx{position:relative;height:16px;margin:6px 12px 0;font-family:var(--mono);font-size:11px;color:var(--dim)}
+.dbx span{position:absolute;transform:translateX(-50%)}
+.dbk{display:grid;gap:8px;margin-top:16px}
+.dbk div{display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+.dbk div b{color:var(--fg)}
+.dbk i{width:14px;height:14px;border-radius:50%}
+.side{display:grid;gap:12px}
+.side>div{padding:14px 16px;border-radius:12px;background:rgba(var(--issue-rgb),.07);border:1px solid rgba(var(--issue-rgb),.3)}
+.side b{display:block;font-family:var(--display);font-size:32px;font-weight:800;letter-spacing:-.03em;color:var(--issue);line-height:1;margin-bottom:6px}
+.side span{font-size:14px;color:var(--muted)}
+</style>
+<script type="application/ld+json" id="seo-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "The 2027 humanitarian appeal asks $37 billion for 148 million people. In 2026, 35% of people targeted were not", "description": "The Global Humanitarian Overview 2027 asks $37 billion for 148 million people; 35% of those targeted in 2026 went unreached. Interactive dashboard.", "datePublished": "2026-12-09", "dateModified": "2026-12-09", "author": {"@type": "Person", "name": "Nafiul Azim", "url": "https://nafiulazim.com/", "jobTitle": "International development professional", "sameAs": ["https://www.linkedin.com/in/nafiulazimsiam/"]}, "publisher": {"@type": "Person", "name": "Nafiul Azim", "url": "https://nafiulazim.com/", "jobTitle": "International development professional", "sameAs": ["https://www.linkedin.com/in/nafiulazimsiam/"]}, "image": "https://nafiulazim.com/devdataweekly/issues/2026-12-09-global-humanitarian-overview-2027/og.jpg", "url": "https://nafiulazim.com/devdataweekly/issues/2026-12-09-global-humanitarian-overview-2027/", "mainEntityOfPage": "https://nafiulazim.com/devdataweekly/issues/2026-12-09-global-humanitarian-overview-2027/", "isPartOf": {"@type": "CreativeWorkSeries", "name": "Dev Data Weekly", "url": "https://nafiulazim.com/#dashboards"}, "citation": ["Calculated from OCHA, GHO 2027: Consequences of inaction", "Calculated from OCHA, GHO 2027: Trends in crises and needs", "Calculated from OCHA, Global Humanitarian Overview 2026", "OCHA press release, 7 Dec 2026", "OCHA, GHO 2027 overview and At a glance", "OCHA, GHO 2027: Consequences of inaction", "OCHA, GHO 2027: Trends in crises and needs", "OCHA, Global Humanitarian Overview 2026", "OCHA, Global Humanitarian Overview 2027"], "inLanguage": "en"}, {"@type": "Dataset", "name": "The 2027 humanitarian appeal asks $37 billion for 148 million people. In 2026, 35% of people targeted were not", "description": "The Global Humanitarian Overview 2027 asks $37 billion for 148 million people; 35% of those targeted in 2026 went unreached. Interactive dashboard.", "url": "https://nafiulazim.com/devdataweekly/issues/2026-12-09-global-humanitarian-overview-2027/", "creator": {"@type": "Person", "name": "Nafiul Azim", "url": "https://nafiulazim.com/", "jobTitle": "International development professional", "sameAs": ["https://www.linkedin.com/in/nafiulazimsiam/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "datePublished": "2026-12-09", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://nafiulazim.com/devdataweekly/issues/2026-12-09-global-humanitarian-overview-2027/data.csv"}]}]}</script>
+</head>
+<body>
+<div class="bg-glow"></div><div class="bg-grid"></div><div class="bg-grain"></div>
+
+<nav class="nav gut" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Nafiul Azim, home"><span class="mark" aria-hidden="true"><span><i>NA</i></span></span><span class="word"><b>Nafiul<em>Azim</em></b><small>Data Storyteller</small></span></a>
+    <ul>
+      <li><a href="/#dashboards" class="on">Dashboards</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#reviews">Reviews</a></li>
+    </ul>
+    <div class="nav-right"><button class="theme-btn" id="theme-btn" type="button" aria-label="Switch light or dark mode"><svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg></button><a class="cta" href="https://www.linkedin.com/in/nafiulazimsiam/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></div>
+  </div>
+</nav>
+
+<header class="d-hero gut">
+  <div class="wrap">
+    <div class="crumbs reveal"><a href="/#dashboards">← All dashboards</a><span>/</span><span class="mono">Dev Data Weekly #07</span></div>
+    <h1 class="reveal d1">The 2027 humanitarian appeal asks <em class="serif">$37 billion</em> for 148 million people. In 2026, 35% of people targeted were not reached.</h1>
+    <p class="lede reveal d2">The UN and its partners launched the <b>Global Humanitarian Overview 2027</b> on 7 December 2026. A first look at the humanitarian appeal: how many people will need aid next year, how many the plans aim to reach, where the money is needed, and what funding cuts in 2026 meant for health care and for women and girls.</p>
+    <div class="hero-meta reveal d3">
+      <a class="byline" href="/#about"><span class="mark sm" aria-hidden="true"><span><i>NA</i></span></span><span class="who"><b>By Nafiul Azim</b><span>International development professional</span></span></a>
+      <div class="metaline"><span class="pill"><span class="dot"></span>Data compiled 9 Dec 2026</span><span class="pill">Global Humanitarian Overview 2027</span><span class="ttag t-humanitarian">⛑ Humanitarian &amp; Crises</span><span class="rtag">Global</span></div>
+    </div>
+    <div class="reveal d3"><div class="share" data-share>
+        <span class="share-l">Share</span>
+        <a data-net="linkedin" href="#" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5zM3 9.75h4v11H3zm7 0h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.6 4.78 6v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg></a>
+        <a data-net="x" href="#" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78zm-1.08 16.17h1.7L7.41 4.74H5.59z"/></svg></a>
+        <a data-net="facebook" href="#" aria-label="Share on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.55l.38-3H13.5V8.6c0-.86.24-1.45 1.48-1.45h1.57V4.47A21 21 0 0 0 14.27 4.35c-2.27 0-3.82 1.38-3.82 3.92v2.23H7.9v3h2.55V21z"/></svg></a>
+        <a data-net="whatsapp" href="#" aria-label="Share on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.05-1.33A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.92-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.15c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.17.25-.64.8-.78.97-.14.16-.29.18-.53.06-.25-.12-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.31c-.23.25-.86.84-.86 2.04s.88 2.37 1 2.53c.13.17 1.73 2.64 4.2 3.7.58.26 1.04.41 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.46-.6 1.66-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.17-.47-.29z"/></svg></a>
+        <a data-net="telegram" href="#" aria-label="Share on Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 4.1 2.9 11.3c-1.27.5-1.26 1.22-.23 1.53l4.77 1.49 1.84 5.6c.22.62.11.86.76.86.5 0 .72-.23 1-.5l2.3-2.24 4.79 3.54c.88.49 1.52.24 1.74-.82l3.14-14.8c.32-1.3-.5-1.88-1.5-1.86zM8.6 14.1l9.5-6c.47-.29.9-.13.55.18l-7.97 7.2-.3 3.3z"/></svg></a>
+        <a data-net="email" href="#" aria-label="Share by email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+        <button type="button" data-net="copy" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
+        <button type="button" data-net="native" aria-label="More sharing options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
+      </div></div>
+  </div>
+</header>
+
+<section class="tight gut takeaways-sec"><div class="wrap"><div class="panel takeaways reveal"><span class="eyebrow">Key takeaways</span><ol><li>The UN-coordinated Global Humanitarian Overview 2027 asks for <b>$37 billion</b> to help <b>148 million</b> of the <b>234 million</b> people expected to need aid in 2027, with <b>$28 billion</b> for the <b>108 million</b> most at risk.</li><li>Humanitarian plans reached about <b>95 million</b> people in 2026, but <b>35%</b> of the <b>145.2 million</b> people they targeted (<b>50.4 million</b>) had not received essential aid by late 2026, OCHA reports.</li><li>Women and girls lost services in 2026: global funding for responses to gender-based violence fell <b>48.8%</b>, and nearly a quarter of health facilities in crisis settings cut sexual and reproductive health care, mainly for lack of funding.</li></ol><p class="tk-note">Short on time? That is the story. Hover or tap any chart below for exact values and sources.</p></div></div></section>
+
+<section class="tight gut">
+  <div class="wrap panel reveal">
+    <div class="ph"><div><span class="eyebrow">Global Humanitarian Overview 2027</span><h2>234 million people will need aid in 2027. The plans target 148 million.</h2><p>People in need, people targeted by the UN-coordinated humanitarian plans, and people prioritized because their needs are most urgent and severe. Bars to scale. The thin dashed bar under a tier is the same figure at the 2026 launch (December 2025).</p></div><span class="chip">OCHA · Dec 2026</span></div>
+    <div class="fun" data-anim role="group" aria-label="Funnel chart, 2027: 234 million people in need, 148 million targeted (US$37 billion), 108 million prioritized (US$28 billion). At the 2026 launch: 239 million in need, 135 million targeted.">
+      <div class="ft"><div class="lb"><b>In need</b>expected to need aid and protection in 2027</div><div class="tr"><div class="bar" style="width:97.908%" data-tip="People in need of humanitarian assistance and protection, 2027 (estimate at launch): 234 million" data-src="OCHA, GHO 2027 overview and At a glance (7 Dec 2026); AP and AFP reports, 7 Dec 2026">234 million</div><div class="gh" style="width:100.000%" data-tip="People in need at the GHO 2026 launch (December 2025): 239 million" data-src="OCHA, Global Humanitarian Overview 2026 (Dec 2025); IRC press release, 7 Dec 2026"></div></div></div>
+      <div class="ft"><div class="lb"><b>Targeted</b>reached by the plans if fully funded <span>· $37 billion</span></div><div class="tr"><div class="bar" style="width:61.925%" data-tip="People targeted for support, 2027: 148 million (64% of people in need, per OCHA). Requirement: US$37 billion" data-src="OCHA, GHO 2027 overview and At a glance (7 Dec 2026); OCHA press release, 7 Dec 2026">148 million</div><div class="gh" style="width:56.485%" data-tip="People targeted at the GHO 2026 launch (December 2025): 135 million, requirement US$33 billion (148 million − 13 million; US$37 billion − US$4 billion, per OCHA)" data-src="OCHA, Global Humanitarian Overview 2026 (Dec 2025); OCHA press release, 7 Dec 2026"></div></div></div>
+      <div class="ft"><div class="lb"><b>Prioritized</b>most urgent, life-threatening needs <span>· $28 billion</span></div><div class="tr"><div class="bar" style="width:45.188%" data-tip="People prioritized (most urgent and severe needs), 2027: 108 million (73% of people targeted, per OCHA). Prioritized requirement: US$28 billion" data-src="OCHA, GHO 2027 overview and At a glance (7 Dec 2026)">108 million</div></div></div>
+    </div>
+    <div class="yoy">
+      <div data-tip="Change in people in need, GHO 2026 launch to GHO 2027 launch: −5 million (calculated: 234 million − 239 million)" data-src="Calculated from OCHA, Global Humanitarian Overview 2026 (Dec 2025) and OCHA, Global Humanitarian Overview 2027 (7 Dec 2026)"><span class="k">In need</span><span class="v"><s>239M</s> → 234M</span><span class="d">−5 million</span></div>
+      <div data-tip="Change in people targeted, 2026 to 2027 launch: +13 million (135 million to 148 million)" data-src="OCHA press release, 7 Dec 2026"><span class="k">Targeted</span><span class="v"><s>135M</s> → 148M</span><span class="d">+13 million</span></div>
+      <div data-tip="Change in the appeal (financial requirement), 2026 to 2027 launch: +US$4 billion (US$33 billion to US$37 billion)" data-src="OCHA press release, 7 Dec 2026; AP and AFP reports, 7 Dec 2026"><span class="k">Appeal</span><span class="v"><s>$33B</s> → $37B</span><span class="d">+$4 billion</span></div>
+      <div data-tip="People targeted as a share of people in need: 57% in the 2026 GHO, 64% in the 2027 GHO" data-src="OCHA, Global Humanitarian Overview 2027 (7 Dec 2026)"><span class="k">Targeted share of need</span><span class="v"><s>57%</s> → 64%</span><span class="d">more of those in need are targeted</span></div>
+    </div>
+    <p class="note">Fewer people are counted as in need than a year ago, while more are targeted. The appeal grew by $4 billion, which OCHA links to rising needs and the rising cost of delivering aid. The 2026 prioritized figure is left out: OCHA's launch and year-end figures differ. Last year's launch: <a href="/devdataweekly/issues/2026-10-28-aid-gap/">Dev Data Weekly #01</a>.</p>
+  </div>
+</section>
+
+<section class="tight gut">
+  <div class="wrap panel reveal">
+    <div class="ph"><div><span class="eyebrow">Humanitarian appeal 2027 by region</span><h2>The Middle East and North Africa needs a third of the money</h2><p>The 2027 appeal split across six regions. Tile areas are to scale. Use the buttons to compare money with people.</p></div><span class="chip">Filter</span></div>
+    <div class="tools" role="group" aria-label="Choose what the tiles show">
+      <button type="button" class="fpill on" data-m="req" aria-pressed="true">Funding required</button>
+      <button type="button" class="fpill" data-m="pin" aria-pressed="false">People in need</button>
+      <button type="button" class="fpill" data-m="tgt" aria-pressed="false">People targeted</button>
+    </div>
+    <p class="fstat" id="tstat" role="status"></p>
+    <div class="tmwrap">
+      <div class="tm" id="tm" role="group" aria-label="Treemap of the 2027 humanitarian appeal by region"></div>
+      <ol class="tml" id="tml" aria-label="Regions ranked"></ol>
+    </div>
+    <div class="big5" aria-label="Largest single appeals for 2027">
+      <span data-tip="Occupied Palestinian Territory, 2027 requirement: US$4.6 billion (largest appeal)" data-src="OCHA press release, 7 Dec 2026; AP and AFP reports, 7 Dec 2026">Occupied Palestinian Territory <b>$4.6B</b></span>
+      <span data-tip="Sudan, 2027 requirement: US$3.3 billion" data-src="OCHA press release, 7 Dec 2026; AP and AFP reports, 7 Dec 2026">Sudan <b>$3.3B</b></span>
+      <span data-tip="Syrian Arab Republic, 2027 requirement: US$2.9 billion" data-src="OCHA press release, 7 Dec 2026; AP and AFP reports, 7 Dec 2026">Syria <b>$2.9B</b></span>
+      <span data-tip="Ukraine, 2027 requirement: US$2.7 billion" data-src="OCHA press release, 7 Dec 2026; AP and AFP reports, 7 Dec 2026">Ukraine <b>$2.7B</b></span>
+      <span data-tip="Syria Regional Refugee Resilience and Return Response Plan (3RP), 2027 requirement: US$2.7 billion" data-src="OCHA press release, 7 Dec 2026; AP and AFP reports, 7 Dec 2026">Syrian refugees (3RP) <b>$2.7B</b></span>
+    </div>
+    <p class="note">Largest single appeals, as listed by OCHA. Regional figures come from OCHA's regional table, which adds up to the global totals. The plan list is not shown in full because its rows add up to $38.05 billion, not $37 billion, and OCHA does not explain the difference.</p>
+  </div>
+</section>
+
+<section class="tight gut">
+  <div class="wrap split">
+    <div class="panel reveal">
+      <span class="eyebrow">2026 in review</span>
+      <h3 class="h3s">Who went unreached in 2026</h3>
+      <p class="subp">People targeted by the 2026 plans, as of late 2026. 100 dots = 145.2 million people; each dot is about 1%.</p>
+      <div class="wafrow" data-anim>
+        <div class="waf" role="img" aria-label="Waffle chart: of 145.2 million people targeted in 2026, 65 in 100 were reached (about 95 million) and 35 in 100 were not reached (50.4 million)."><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i data-tip="Reached with aid through GHO plans in 2026: about 95 million people. Calculated: 145.2 million targeted − 50.4 million not reached = 94.8 million. Each dot ≈ 1% of people targeted" data-src="OCHA press release, 7 Dec 2026; OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i><i class="un" data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of the 145.2 million targeted), as of late 2026. Each dot ≈ 1% of people targeted" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)" data-notab></i></div>
+        <div class="wafs">
+          <div class="r" data-tip="Reached with aid through GHO plans in 2026: about 95 million people" data-src="OCHA press release, 7 Dec 2026"><b>95M</b><span>reached with food, shelter, water, health care, protection or cash</span></div>
+          <div data-tip="Targeted but not reached with essential assistance and protection in 2026: 50.4 million people (35% of 145.2 million targeted)" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)"><b>50.4M</b><span>targeted but not reached (35%)</span></div>
+        </div>
+      </div>
+      <div class="key"><span><i style="background:var(--issue);border-radius:50%"></i>Reached</span><span><i style="border:2px solid rgba(var(--w),.42);border-radius:50%"></i>Not reached</span></div>
+      <div class="prio">
+        <p>Even among the <b>89.7 million</b> people prioritized because their lives were most at risk, about a third were not reached:</p>
+        <div class="pbar" role="group" aria-label="Stacked bar: 89.7 million prioritized in 2026; 59.0 million reached, 30.7 million (34%) not reached">
+          <div class="r" style="width:65.775%" data-tip="Prioritized people reached in 2026: 59.0 million (calculated: 89.7 million − 30.7 million)" data-src="Calculated from OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)">59.0M</div>
+          <div class="n" style="width:34.225%" data-tip="Prioritized people not reached in 2026: 30.7 million (34% of 89.7 million prioritized)" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026); OCHA press release, 7 Dec 2026">30.7M</div>
+        </div>
+      </div>
+    </div>
+    <div class="panel reveal d1">
+      <span class="eyebrow">Health care in crises</span>
+      <h3 class="h3s">Thousands of health facilities hit by funding cuts</h3>
+      <p class="subp">Health facilities in humanitarian settings affected by funding shortfalls, and how many fully suspended services. Bars to scale.</p>
+      <div class="sbars" data-anim role="group" aria-label="Stacked bars: in 2025, 8,317 health facilities affected, 2,968 fully suspended. In January to June 2026, more than 7,330 affected, 1,778 fully suspended.">
+        <div class="sbr"><div class="yl"><span>2025 (full year)</span><b data-tip="Health facilities affected by severe funding reductions, 2025: 8,317" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)">8,317</b></div>
+          <div class="trk" style="width:100%"><div class="s" style="width:35.686%" data-tip="Health facilities fully suspended, 2025: 2,968 (of 8,317 affected)" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)">2,968</div><div class="a" style="width:64.314%" data-tip="Health facilities affected but not fully suspended, 2025: 5,349 (calculated: 8,317 − 2,968)" data-src="Calculated from OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)">5,349</div></div></div>
+        <div class="sbr"><div class="yl"><span>Jan–Jun 2026 (half year)</span><b data-tip="Health facilities affected, January–June 2026: more than 7,330" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)">7,330+</b></div>
+          <div class="trk" style="width:88.133%"><div class="s" style="width:24.256%" data-tip="Health facilities fully suspended, January–June 2026: 1,778 (of more than 7,330 affected)" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)">1,778</div><div class="a" style="width:75.744%" data-tip="Health facilities affected but not fully suspended, January–June 2026: more than 5,552 (calculated: more than 7,330 − 1,778)" data-src="Calculated from OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)">5,552+</div></div></div>
+      </div>
+      <div class="key"><span><i style="background:var(--issue)"></i>Fully suspended</span><span><i style="background:rgba(var(--issue-rgb),.28)"></i>Affected, still partly open</span></div>
+      <p class="note" style="margin-top:16px">In the first half of 2026 alone, this disrupted health care for <span class="u" data-tip="People whose access to health care was disrupted by affected facilities, January–June 2026: some 32 million" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)">some 32 million people</span>. The 2026 bar covers six months only.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tight gut">
+  <div class="wrap">
+    <div class="ph reveal"><div><span class="eyebrow">Women and girls</span><h2>GBV funding cuts: services for women and girls closed in 2026</h2><p>What the Global Humanitarian Overview 2027 reports about gender-based violence (GBV) and sexual and reproductive health (SRH) services in crisis settings.</p></div></div>
+    <div class="scg">
+      <div class="panel sc reveal"><span class="k">GBV funding, 2026</span><span class="n" data-tip="Change in global funding for the gender-based violence (GBV) response, 2026: −48.8%" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)">−48.8%</span><p>Global funding for responses to gender-based violence fell by almost half in 2026.</p></div>
+      <div class="panel sc reveal d1"><span class="k">GBV response funded</span><span class="n" data-tip="Share of the global gender-based violence response funded, as of November 2026: 22%" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)">22%</span><p>of what the global GBV response needed had been funded by November 2026.</p></div>
+      <div class="panel sc reveal d2"><span class="k">Safe spaces closed</span><p>Share of women's and girls' safe spaces that shut down because of funding shortfalls:</p>
+        <div class="mb" data-anim>
+          <div class="mbr" data-tip="Women&#x27;s and girls&#x27; safe spaces closed due to severe funding shortfalls, Yemen (reported Dec 2026): 72%" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)"><span>Yemen</span><span class="t"><i style="width:72%"></i></span><b>72%</b></div>
+          <div class="mbr" data-tip="Women&#x27;s and girls&#x27; safe spaces shut down due to funding shortfalls, Mozambique (reported Dec 2026): 62%" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)"><span>Mozambique</span><span class="t"><i style="width:62%"></i></span><b>62%</b></div>
+        </div></div>
+      <div class="panel sc reveal"><span class="k">SRH services, Jan–Jun 2026</span><span class="n" data-tip="Health facilities that reduced or suspended sexual and reproductive health services in January–June 2026, with lack of funding the primary driver: nearly a quarter (20–25%, as reported by 21 of 24 Health Clusters)" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026)">~1 in 4</span><p>Nearly a quarter of health facilities cut SRH care, mainly for lack of funding. This includes emergency obstetric and newborn care, contraception and care after rape.</p></div>
+      <div class="panel sc reveal d1"><span class="k">Lost access by June 2026</span><span class="n" data-tip="Women and girls in crisis-affected countries who had lost access to critical humanitarian support, including SRH and GBV services, following funding cuts since early 2025: at least 1 million (by June 2026)" data-src="OCHA, GHO 2027: Trends in crises and needs (7 Dec 2026)">1M+</span><p>women and girls in crisis-affected countries had lost access to critical support, including SRH and GBV services, by June 2026.</p></div>
+      <div class="panel sc reveal d2"><span class="k">Living near conflict, 2025</span><span class="n" data-tip="Women and girls living within 50 kilometres of deadly conflict, 2025: an estimated 756 million (the highest number recorded since the 1990s)" data-src="OCHA, GHO 2027: Trends in crises and needs (7 Dec 2026)">756M</span><p>women and girls lived within 50 km of deadly conflict in 2025, the most since the 1990s (estimate).</p></div>
+    </div>
+    <p class="note reveal">"Nearly a quarter" is OCHA's wording; its footnote says this means 20–25% of facilities, as reported by 21 of 24 Health Clusters. Related: <a href="/devdataweekly/issues/2026-11-27-gender-based-violence/">gender-based violence by the numbers (#05)</a>.</p>
+  </div>
+</section>
+
+<section class="tight gut">
+  <div class="wrap panel reveal">
+    <div class="ph"><div><span class="eyebrow">Outbreaks and malnutrition</span><h2>A faster Ebola outbreak, and millions of malnourished children and mothers</h2><p>Days to reach 1,000 confirmed Ebola cases: the 2026 Bundibugyo virus outbreak in the DRC and Uganda compared with the 2018 outbreak. Axis: 0 to 250 days.</p></div><span class="chip">Health</span></div>
+    <div class="db-wrap">
+      <div>
+        <div class="db" data-anim role="group" aria-label="Dumbbell chart: 1,000 confirmed Ebola cases within 40 days in 2026, compared with 235 days in 2018.">
+          <div class="ax"></div>
+          <div class="seg" style="left:16.00%;width:78.00%" data-tip="Difference in days to 1,000 confirmed cases: 195 days faster in 2026 (calculated: 235 − 40)" data-src="Calculated from OCHA, GHO 2027: Trends in crises and needs (7 Dec 2026)"></div>
+          <div class="pt b" style="left:94.00%" data-tip="2018 Ebola outbreak: 235 days to reach 1,000 confirmed cases" data-src="OCHA, GHO 2027: Trends in crises and needs (7 Dec 2026)"></div>
+          <div class="pt a" style="left:16.00%" data-tip="2026 Ebola outbreak (Bundibugyo virus, DRC and Uganda): more than 1,000 confirmed cases within 40 days of response activation" data-src="OCHA, GHO 2027: Trends in crises and needs (7 Dec 2026)"></div>
+        </div>
+        <div class="dbx" aria-hidden="true"><span style="left:0%">0</span><span style="left:20%">50</span><span style="left:40%">100</span><span style="left:60%">150</span><span style="left:80%">200</span><span style="left:100%">250</span></div>
+        <div class="dbk">
+          <div><i style="background:var(--issue)"></i><span><b>2026 outbreak: 40 days</b> to pass 1,000 confirmed cases (from response activation)</span></div>
+          <div><i style="border:3px solid rgba(var(--w),.55)"></i><span><b>2018 outbreak: 235 days</b> to reach the same number</span></div>
+        </div>
+        <p class="note">Women and girls made up <span class="u" data-tip="Share of confirmed Ebola cases who were women and girls, June 2026: 53%" data-src="OCHA, GHO 2027: Trends in crises and needs (7 Dec 2026)">53% of confirmed cases</span> in June 2026. OCHA links this to their roles as caregivers, community health workers and frontline responders. In Ituri, DRC, reported maternal deaths doubled after the outbreak began.</p>
+      </div>
+      <div class="side">
+        <div data-tip="Children under five acutely malnourished across 26 nutrition crises: nearly 38 million (as reported Dec 2026)" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026); OCHA, Global Humanitarian Overview 2027 (7 Dec 2026)"><b>~38M</b><span>children under five acutely malnourished across 26 nutrition crises</span></div>
+        <div data-tip="Pregnant and breastfeeding women undernourished across major nutrition crises: an estimated 12 million (as reported Dec 2026)" data-src="OCHA, GHO 2027: Consequences of inaction (7 Dec 2026); OCHA, Global Humanitarian Overview 2027 (7 Dec 2026)"><b>~12M</b><span>pregnant and breastfeeding women undernourished (estimate)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="tight gut"><div class="wrap"><div class="panel reuse reveal"><div><span class="eyebrow">Take it with you</span><h3>Download, cite, reuse</h3><p>A one-page brief with the key takeaways, main charts and sources: ready to print, attach or share in a meeting. Every chart also has its own image download (↓ icon).</p><div class="reuse-btns"><a class="btn btn-primary" href="brief.pdf" download="DevDataWeekly-07-brief.pdf">⬇ One-page brief (PDF)</a><button type="button" class="btn btn-ghost" data-copy="cite-07">Copy citation</button></div><p class="data-link">For analysts: <a href="data.xlsx" download="devdataweekly-07-2026-12-09-global-humanitarian-overview-2027.xlsx">full dataset (Excel)</a> · <a href="data.csv" download="devdataweekly-07-2026-12-09-global-humanitarian-overview-2027.csv">CSV</a></p></div><div class="cite"><span class="lab">How to cite</span><p id="cite-07">Azim, N. (2026). The 2027 humanitarian appeal asks $37 billion for 148 million people. In 2026, 35% of people targeted were not reached. Dev Data Weekly #07, 9 Dec 2026. https://nafiulazim.com/devdataweekly/issues/2026-12-09-global-humanitarian-overview-2027/</p></div></div></div></section>
+<section data-subscribe></section>
+<section class="tight gut" data-related="/devdataweekly/issues/2026-12-09-global-humanitarian-overview-2027/"></section>
+
+<section class="tight gut">
+  <div class="wrap panel share-band reveal">
+    <div><h3>Found this useful? Share it.</h3><p>Send it to a colleague or post it on your feed.</p></div>
+    <div class="share" data-share>
+        <span class="share-l">Share</span>
+        <a data-net="linkedin" href="#" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5zM3 9.75h4v11H3zm7 0h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.6 4.78 6v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg></a>
+        <a data-net="x" href="#" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78zm-1.08 16.17h1.7L7.41 4.74H5.59z"/></svg></a>
+        <a data-net="facebook" href="#" aria-label="Share on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.55l.38-3H13.5V8.6c0-.86.24-1.45 1.48-1.45h1.57V4.47A21 21 0 0 0 14.27 4.35c-2.27 0-3.82 1.38-3.82 3.92v2.23H7.9v3h2.55V21z"/></svg></a>
+        <a data-net="whatsapp" href="#" aria-label="Share on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.05-1.33A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.92-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.15c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.17.25-.64.8-.78.97-.14.16-.29.18-.53.06-.25-.12-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.31c-.23.25-.86.84-.86 2.04s.88 2.37 1 2.53c.13.17 1.73 2.64 4.2 3.7.58.26 1.04.41 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.46-.6 1.66-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.17-.47-.29z"/></svg></a>
+        <a data-net="telegram" href="#" aria-label="Share on Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 4.1 2.9 11.3c-1.27.5-1.26 1.22-.23 1.53l4.77 1.49 1.84 5.6c.22.62.11.86.76.86.5 0 .72-.23 1-.5l2.3-2.24 4.79 3.54c.88.49 1.52.24 1.74-.82l3.14-14.8c.32-1.3-.5-1.88-1.5-1.86zM8.6 14.1l9.5-6c.47-.29.9-.13.55.18l-7.97 7.2-.3 3.3z"/></svg></a>
+        <a data-net="email" href="#" aria-label="Share by email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+        <button type="button" data-net="copy" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
+        <button type="button" data-net="native" aria-label="More sharing options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
+      </div>
+  </div>
+</section>
+
+<section class="tight gut">
+  <div class="wrap grid2">
+    <div class="panel sources reveal">
+      <h3 style="margin-bottom:14px">Sources</h3>
+      <ol>
+        <li><a href="https://humanitarianaction.info/document/global-humanitarian-overview-2027/article/gho-2027-global-humanitarian-overview" target="_blank" rel="noopener">OCHA – Global Humanitarian Overview 2027: a collective push to protect millions of lives</a> (7 Dec 2026), incl. the regional table · <a href="https://humanitarianaction.info/document/global-humanitarian-overview-2027/article/gho-2027-at-a-glance" target="_blank" rel="noopener">At a glance</a></li>
+        <li><a href="https://humanitarianaction.info/document/global-humanitarian-overview-2027/article/gho-2027-consequences-inaction-unmet-needs-mounting-risks" target="_blank" rel="noopener">OCHA – GHO 2027: Consequences of inaction, unmet needs and mounting risks</a> (7 Dec 2026)</li>
+        <li><a href="https://humanitarianaction.info/document/global-humanitarian-overview-2027/article/gho-2027-trends-crises-and-needs-intensifying-complexity-more-volatile-world" target="_blank" rel="noopener">OCHA – GHO 2027: Trends in crises and needs</a> (7 Dec 2026)</li>
+        <li><a href="https://www.unocha.org/publications/report/world/global-humanitarian-overview-2027-un-and-partners-launch-37-billion-aid-appeal-2027-imploring-world-choose-solidarity-enar" target="_blank" rel="noopener">OCHA – Press release: UN and partners launch $37 billion aid appeal for 2027</a> (7 Dec 2026)</li>
+        <li><a href="https://reliefweb.int/report/world/global-humanitarian-overview-2026-enaresfr" target="_blank" rel="noopener">OCHA – Global Humanitarian Overview 2026</a> (Dec 2025), for the 2026 launch figures</li>
+        <li>Cross-checks: <a href="https://www.wsbtv.com/news/health/un-appeals-37/4R6LEGXK2M4QNF6SHW72UNXFPQ/" target="_blank" rel="noopener">Associated Press</a> · <a href="https://www.hurriyetdailynews.com/un-appeals-for-37-bln-for-humanitarian-aid-in-2027-230245" target="_blank" rel="noopener">AFP via Hürriyet Daily News</a> · <a href="https://www.rescue.org/press-release/new-un-figures-show-234-million-need-humanitarian-aid-irc-warns-must-not-become-new" target="_blank" rel="noopener">IRC press release</a> (all 7 Dec 2026)</li>
+      </ol>
+      <p class="note">Figures are as published by OCHA at the launch of the Global Humanitarian Overview 2027. "In need", "targeted" and "prioritized" are planning figures, not counts of people helped. 2026 reach figures are as of late 2026 and may change in final reporting. Words such as "nearly" and "estimated" are OCHA's own. The share of the 2026 appeal that was funded is left out because sources differ (45% and 46%). Calculated values say so in their tooltips.</p>
+    </div>
+    <div class="panel reveal d1" style="display:grid;gap:14px;align-content:start">
+      <h3>Was this useful?</h3>
+      <p style="margin:0;color:var(--muted)">I'd love to hear what you think, or which topic you'd like to see next.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-primary" href="/#reviews">Leave a review <span class="arr">→</span></a><a class="btn btn-ghost" href="https://www.linkedin.com/in/nafiulazimsiam/" target="_blank" rel="noopener">Discuss on LinkedIn ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="gut" style="padding-block:0 36px">
+  <div class="wrap"><p class="fine" style="max-width:none;text-align:center">Dev Data Weekly is a personal passion project by Nafiul Azim. Views are my own and do not represent any employer or organisation. All data is from the public sources listed above.</p></div>
+</section>
+
+<footer class="site gut">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Nafiul Azim · A personal passion project. Views are my own.</span>
+    <span><a href="/#dashboards">All dashboards</a> · <a href="https://www.linkedin.com/in/nafiulazimsiam/" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+<script src="/assets/site.js?v=23"></script>
+<script src="/assets/dashboards.js?v=17"></script>
+<script>
+/* Treemap: OCHA, GHO 2027 overview, regional table (people in need, people targeted, requirements US$), 7 Dec 2026 */
+(() => {
+  const SRC = "OCHA, GHO 2027 overview, regional table (7 Dec 2026)";
+  const SRC_R = "OCHA, GHO 2027 regional table and regional highlights (7 Dec 2026)";
+  const D = [
+    { s: "MENA", f: "Middle East and North Africa", pin: 51677760, tgt: 29993492, req: 12581798412, rq: "12.6", sh: 34 },
+    { s: "S. & E. Africa", f: "Southern and Eastern Africa", pin: 60660158, tgt: 42234240, req: 8554909566, rq: "8.6", sh: 23 },
+    { s: "W. & C. Africa", f: "West and Central Africa", pin: 50572431, tgt: 30153749, req: 6313742525, rq: "6.3", sh: 17 },
+    { s: "Asia-Pacific", f: "Asia and the Pacific", pin: 35026736, tgt: 23633703, req: 4373989552, rq: "4.4", sh: 12 },
+    { s: "Europe", f: "Europe", pin: 8415000, tgt: 5775000, req: 2672566760, rq: "2.7", sh: 7 },
+    { s: "Latin Am. & Car.", f: "Latin America and the Caribbean", pin: 27155344, tgt: 16675650, req: 2512350639, rq: "2.5", sh: 7 }
+  ];
+  const M = {
+    req: { l: "funding required in 2027 (US$)", big: (d) => "$" + d.rq + "B", sub: (d) => d.sh + "% of the appeal", tip: (d) => `Funding required, ${d.f}, 2027: US$${d.req.toLocaleString("en-US")} (US$${d.rq} billion, ${d.sh}% of the GHO)`, src: SRC_R },
+    pin: { l: "people in need in 2027", big: (d) => (d.pin / 1e6).toFixed(1) + "M", sub: () => "in need", tip: (d) => `People in need, ${d.f}, 2027: ${d.pin.toLocaleString("en-US")}`, src: SRC },
+    tgt: { l: "people targeted in 2027", big: (d) => (d.tgt / 1e6).toFixed(1) + "M", sub: () => "targeted", tip: (d) => `People targeted, ${d.f}, 2027: ${d.tgt.toLocaleString("en-US")}`, src: SRC }
+  };
+  const box = document.getElementById("tm"), list = document.getElementById("tml"), stat = document.getElementById("tstat");
+  if (!box) return;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const worst = (row, s) => { const sum = row.reduce((a, d) => a + d.a, 0), mx = Math.max(...row.map((d) => d.a)), mn = Math.min(...row.map((d) => d.a)); return Math.max(s * s * mx / (sum * sum), sum * sum / (s * s * mn)); };
+  function squarify(items, x, y, w, h) {
+    const tot = items.reduce((a, d) => a + d.v, 0), k = w * h / tot, out = [];
+    let rest = items.map((d) => ({ ...d, a: d.v * k }));
+    while (rest.length) {
+      const s = Math.min(w, h); let row = [rest[0]], i = 1;
+      while (i < rest.length && worst([...row, rest[i]], s) <= worst(row, s)) { row.push(rest[i]); i++; }
+      const sum = row.reduce((a, d) => a + d.a, 0);
+      if (w >= h) { const cw = sum / h; let yy = y; row.forEach((d) => { const hh = d.a / cw; out.push({ ...d, x, y: yy, w: cw, h: hh }); yy += hh; }); x += cw; w -= cw; }
+      else { const rh = sum / w; let xx = x; row.forEach((d) => { const ww = d.a / rh; out.push({ ...d, x: xx, y, w: ww, h: rh }); xx += ww; }); y += rh; h -= rh; }
+      rest = rest.slice(row.length);
+    }
+    return out;
+  }
+  let cur = "req"; const tiles = {};
+  D.forEach((d) => { const t = document.createElement("div"); t.className = "tile"; box.appendChild(t); tiles[d.f] = t; });
+  function draw() {
+    const m = M[cur], W = box.clientWidth, H = box.clientHeight;
+    const items = D.map((d) => ({ d, v: d[cur] })).sort((a, b) => b.v - a.v);
+    squarify(items, 0, 0, W, H).forEach((r) => {
+      const t = tiles[r.d.f];
+      Object.assign(t.style, { left: r.x + "px", top: r.y + "px", width: r.w + "px", height: r.h + "px" });
+      t.className = "tile"; t.dataset.tip = m.tip(r.d); t.dataset.src = m.src; t.setAttribute("aria-label", m.tip(r.d) + ". Source: " + m.src);
+      t.innerHTML = `<b>${esc(m.big(r.d))}</b><span>${esc(r.d.s)}</span>`;
+      const over = () => { const tr = t.getBoundingClientRect(); return t.scrollHeight > t.clientHeight + 1 || [...t.children].some((c) => { const cr = c.getBoundingClientRect(); return cr.right > tr.right - 6 || cr.bottom > tr.bottom - 4 || c.scrollWidth > c.clientWidth + 1; }); };
+      if (r.w < 120 || r.h < 72 || over()) t.classList.add("small");
+      if (r.w < 58 || r.h < 44 || over()) t.classList.add("bare");
+      if (!t.hasAttribute("tabindex")) t.tabIndex = 0;
+    });
+    list.innerHTML = items.map((r, i) => `<li data-tip="${esc(m.tip(r.d))}" data-src="${esc(m.src)}" tabindex="0"><span>${i + 1}. ${esc(r.d.f)}${cur === "req" ? `<small>${r.d.sh}% of the appeal</small>` : ""}</span><b>${esc(m.big(r.d))}</b></li>`).join("");
+    const tot = { req: "US$37 billion in total", pin: "234 million people in total", tgt: "148 million people in total" }[cur];
+    stat.textContent = `Showing: ${m.l} for all 6 regions, ${tot}. Tile areas to scale.`;
+  }
+  document.querySelectorAll("[data-m]").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-m]").forEach((o) => { o.classList.toggle("on", o === b); o.setAttribute("aria-pressed", o === b); });
+    cur = b.dataset.m; draw();
+  }));
+  let rw = 0; addEventListener("resize", () => { if (box.clientWidth !== rw) { rw = box.clientWidth; draw(); } });
+  draw();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a7acc8f8b42e497d93aefe9a032dd3d8"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
