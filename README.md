@@ -55,6 +55,12 @@ Settings live at the top of `assets/site.js` (`REVIEWS_CONFIG`).
 | #06 HIV funding gap (2 Dec 2026) | sky (#2b62c7 / #86b6ff), coral for cuts/gap | column chart with stacked "gap to need" segment and need line, 100% stacked share bars, diverging change bars, line trend (inline SVG) with 6-group filter, donut, bullet-bar small multiples (95-95-95 with target mark), heatmap table with sort pills, vertical timeline, paired before/after bars | full-width column-chart lead with big-number side → split (stacked shares / diverging bars) → full-width filterable line trend with donut + callout side column → 4-up small multiples → full-width heatmap table → timeline / services split |
 | #07 Global Humanitarian Overview 2027 (9 Dec 2026) | magenta (#b0337d / #ff7ac6) | funnel bars with 2026 dashed reference bars + year-on-year stat strip, squarified treemap with metric filter (funding / people in need / targeted) + ranked legend, 100-dot waffle grid + 100% stacked bar, stacked horizontal bars (health facilities), big-number scorecard grid with mini bars, dumbbell (Ebola days to 1,000 cases) with side stat cards | full-width funnel lead → full-width filterable treemap with side list → split (waffle | stacked bars) → 3×2 scorecard grid → full-width dumbbell panel with side stats |
 
+## LinkedIn GIF log (each new GIF must differ from the last two in chart form, composition AND motion)
+| Issue | Finding shown | Chart form | Composition | Motion idea | Background |
+|---|---|---|---|---|---|
+| #06 HIV funding gap (3 Dec 2026) | HIV resources vs 2030 need, $4.3B gap | columns + dashed need line + hatched coral gap | headline top → punchline → chart → teaser card → footer | bars grow → line draws → gap grows → pulse → card slides up | dark navy #131c2c with soft glows |
+| #07 Humanitarian appeal 2027 (10 Dec 2026) | 35% of people targeted in 2026 not reached (50.4M) | two stacked columns (reached + hatched coral gap) with dashed target caps | same as #06 (headline top → punchline → chart → teaser card → footer) | same as #06 | dark navy #131c2c with soft glows |
+
 ## Homepage rules for each new issue
 - The hero "Latest" bento tile and the issue's card thumbnail must show a small version of THAT issue's main chart (its own chart type) in its own accent colour, as inline SVG with an `acc-<colour>` class defining `--a`/`--a-rgb` for light and dark. Never reuse another issue's preview visual (e.g. don't reuse the dot grid).
 - The first card in the Dashboards list is the featured one (full width); new issues go first.
