@@ -158,7 +158,7 @@ document.addEventListener("click", (e) => {
   const c = document.getElementById("meta-count"); if (!c) return;
   c.textContent = (window.DDW || []).length || c.textContent;
   const s = document.getElementById("meta-src"), k = window.DDW_ORG_COUNT;
-  if (s && k) s.innerHTML = `<span class="big">${k}</span>organisations<span class="msub">UN agencies, World Bank, OECD and others</span>`;
+  
   const w = document.getElementById("meta-when");
   if (w && w.dataset.latest) {
     const next = new Date(w.dataset.latest + "T05:00:00Z"); next.setUTCDate(next.getUTCDate() + 7);
