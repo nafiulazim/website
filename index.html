@@ -28,7 +28,7 @@
 <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=36">
+<link rel="stylesheet" href="/assets/site.css?v=38">
 <style>
 /* ---------- hero ---------- */
 .hero{position:relative;padding-block:clamp(56px,9vw,112px) clamp(40px,6vw,72px)}
@@ -220,7 +220,7 @@ a.card:hover .thumb i:nth-child(even){transform:scaleY(.94)}
 
 <nav class="nav gut" aria-label="Main">
   <div class="wrap">
-    <a class="brand" href="/" aria-label="Nafiul Azim, home"><span class="mark" aria-hidden="true"><span><i>NA</i></span></span><span class="word"><b>Nafiul<em>Azim</em></b><small>Data Storyteller</small></span></a>
+    <a class="brand" href="/" aria-label="Nafiul Azim, home"><span class="mark" aria-hidden="true"><span><i>NA</i></span></span><span class="word"><b>Nafiul<em>Azim</em></b><small>Dev Data Weekly</small></span></a>
     <ul>
       <li><a href="#dashboards">Dashboards</a></li>
       <li><a href="#about">About</a></li>
@@ -246,12 +246,10 @@ a.card:hover .thumb i:nth-child(even){transform:scaleY(.94)}
         <a class="btn btn-primary" href="#subscribe">Get it every week, free <span class="arr">→</span></a>
         <p class="next-line">Next: <b id="next-topic">Migration and displacement 2026</b> <span class="next-count" data-next-drop data-latest="2026-12-09" aria-label="Time until the next dashboard"><span><b data-d>--</b>d</span> <span><b data-h>--</b>h</span> <span><b data-m>--</b>m</span></span></p>
       </div>
+      <p class="trust fade f2" id="trust">Every number linked to its source.</p>
       <p class="byline-hero fade f2">By Nafiul Azim, who works on data and dashboards in international development.</p>
     </div>
-    <figure class="globe-wrap fade f2" aria-label="Behind every number, people: a globe with data flowing between regions">
-      <canvas id="globe" role="img" aria-label="A rotating globe with data flowing between cities across every region."></canvas>
-      <figcaption>Behind every number, <b>people</b></figcaption>
-    </figure>
+    <div class="hero-latest fade f2" id="hero-latest" aria-label="This week's dashboard"></div>
     </div>
 
   </div>
@@ -506,8 +504,8 @@ a.card:hover .thumb i:nth-child(even){transform:scaleY(.94)}
 </footer>
 
 <script src="/assets/site.js?v=23"></script>
-<script src="/assets/dashboards.js?v=18"></script>
-<script src="/assets/globe.js?v=4"></script>
+<script src="/assets/site-stats.js?v=1"></script>
+<script src="/assets/dashboards.js?v=20"></script>
 <script>
 /* Drifting data-network background */
 (() => {

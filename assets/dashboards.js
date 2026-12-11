@@ -72,7 +72,7 @@ document.addEventListener("click", (e) => {
 (() => {
   document.querySelectorAll("[data-subscribe]").forEach((box) => {
     box.classList.add("tight", "gut");
-    box.innerHTML = `<div class="wrap"><div class="panel sub reveal in"><div class="sub-copy"><span class="eyebrow">Data Stories · free newsletter</span><h3>Get each dashboard in your inbox</h3><p>One data story every Wednesday: 3 key takeaways and a link to the full dashboard. No spam, unsubscribe anytime.</p></div>
+    box.innerHTML = `<div class="wrap"><div class="panel sub reveal in"><div class="sub-copy"><span class="eyebrow">Dev Data Weekly by email · free</span><h3>Get each dashboard in your inbox</h3><p>One new dashboard every Wednesday: 3 key takeaways and a link to the full dashboard. No spam, unsubscribe anytime.</p></div>
       <form class="sub-form" action="https://buttondown.com/api/emails/embed-subscribe/nafiulazim" method="post">
         <label class="sr-only" for="sub-${Math.random().toString(36).slice(2,7)}">Email address</label>
         <input type="email" name="email" required placeholder="you@example.org" autocomplete="email" aria-label="Email address">
@@ -151,4 +151,26 @@ document.addEventListener("click", (e) => {
   const nav = document.createElement("nav"); nav.className = "toc"; nav.setAttribute("aria-label", "On this page");
   nav.innerHTML = `<span class="toc-lab">On this page</span>${items.join("")}`;
   tk.querySelector(".takeaways").appendChild(nav);
+})();
+
+/* Homepage trust line: live dashboard count + most-cited sources (assets/site-stats.js, rebuilt by tools/build_seo.py) */
+(() => {
+  const el = document.getElementById("trust"); if (!el) return;
+  const n = (window.DDW || []).length, src = window.DDW_SOURCES || [];
+  const list = src.length > 1 ? src.slice(0, -1).join(", ") + " and " + src[src.length - 1] : src.join("");
+  const lst = src.length > 1 ? src.join(", ") : list;
+  el.innerHTML = `<b>${n} dashboards</b><span class="sep">·</span>Data from ${lst} and more<span class="sep">·</span>Every number linked to its source`;
+})();
+
+/* Hero: show this week's dashboard (cloned from the first card) so real data is visible in the first screen.
+   In the "All" view the same card is then hidden from the list below, so nothing appears twice. */
+(() => {
+  const box = document.getElementById("hero-latest"), first = document.querySelector(".cards > .card:not(.soon)");
+  if (!box || !first) return;
+  const c = first.cloneNode(true);
+  c.classList.remove("reveal"); c.classList.add("hero-card"); c.removeAttribute("data-topics");
+  const lab = document.createElement("span"); lab.className = "hero-card-lab"; lab.textContent = "This week's dashboard";
+  c.prepend(lab);
+  box.appendChild(c);
+  first.classList.add("is-hero");
 })();
