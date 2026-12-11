@@ -354,8 +354,8 @@ body:has(.hero),body:has(.d-hero){background:linear-gradient(#131c2c 0 220px,var
 .next-count{display:inline-flex;gap:6px;margin-left:8px;font:500 12px var(--mono);color:var(--dim)}
 .next-count b{color:var(--teal);font-weight:700}
 .byline-hero{margin:26px 0 0;font-size:13px;color:var(--dim)}
-.nav ul a.nav-sub{border:1px solid var(--line-2);border-radius:999px;padding:6px 14px;color:var(--fg)}
-.nav ul a.nav-sub:hover{border-color:var(--teal);color:var(--teal)}
+.nav ul a.nav-sub{color:var(--teal)}
+.nav ul a.nav-sub:hover{color:var(--fg)}
 /* sections: more air, consistent headings */
 section.gut{padding-block:clamp(64px,9vw,112px)}
 .sec-head{margin-bottom:clamp(28px,4vw,44px)}
