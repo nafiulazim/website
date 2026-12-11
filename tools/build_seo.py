@@ -47,5 +47,6 @@ for p in issues:
         if re.search(rx,srcs): cnt[name]=cnt.get(name,0)+1
 order=[n for n,_ in ORGS]
 top=[k for k,_ in sorted(cnt.items(),key=lambda x:(-x[1],order.index(x[0])))][:6]
-open(f'{ROOT}/assets/site-stats.js','w').write('window.DDW_SOURCES='+json.dumps(top)+';\n')
+open(f'{ROOT}/assets/site-stats.js','w').write('window.DDW_SOURCES='+json.dumps(top)+';\nwindow.DDW_ORG_COUNT='+str(len(cnt))+';\n')
+print('organisations:',len(cnt))
 print('top sources:',top)

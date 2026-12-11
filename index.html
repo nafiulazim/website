@@ -28,7 +28,7 @@
 <script>(function(){var t=null;try{t=localStorage.getItem("theme")}catch(e){}document.documentElement.setAttribute("data-theme",t==="dark"?"dark":"light")})()</script>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
-<link rel="stylesheet" href="/assets/site.css?v=40">
+<link rel="stylesheet" href="/assets/site.css?v=43">
 <style>
 /* ---------- hero ---------- */
 .hero{position:relative;padding-block:clamp(56px,9vw,112px) clamp(40px,6vw,72px)}
@@ -246,9 +246,9 @@ a.card:hover .thumb i:nth-child(even){transform:scaleY(.94)}
         <a class="btn btn-primary" href="#subscribe">Get it every week, free <span class="arr">→</span></a>
       </div>
       <dl class="hero-meta fade f2">
-        <div><dt>Dashboards</dt><dd id="meta-count">7</dd></div>
+        <div><dt>Published so far</dt><dd><span class="big" id="meta-count">7</span>dashboards</dd></div>
         <div><dt>Next</dt><dd><span id="next-topic">Migration and displacement 2026</span> <span class="meta-when" id="meta-when" data-latest="2026-12-09"></span></dd></div>
-        <div><dt>Sources include</dt><dd id="meta-src">WHO, OCHA, UN Women</dd></div>
+        <div><dt>Data sources</dt><dd id="meta-src"><span class="big">13</span>organisations<span class="msub">UN agencies, World Bank, OECD and others</span></dd></div>
       </dl>
     </div>
     <div class="hero-latest fade f2" id="hero-latest" aria-label="This week's dashboard"></div>
@@ -506,8 +506,8 @@ a.card:hover .thumb i:nth-child(even){transform:scaleY(.94)}
 </footer>
 
 <script src="/assets/site.js?v=23"></script>
-<script src="/assets/site-stats.js?v=1"></script>
-<script src="/assets/dashboards.js?v=22"></script>
+<script src="/assets/site-stats.js?v=2"></script>
+<script src="/assets/dashboards.js?v=25"></script>
 <script>
 /* Drifting data-network background */
 (() => {
