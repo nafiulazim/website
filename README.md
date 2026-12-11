@@ -139,7 +139,7 @@ The featured (first, full-width) card style applies only when no theme filter is
 
 ## Homepage after the Dec 2026 redesign (replaces the bento / "Latest" tile rules)
 - The hero has NO "latest" tile, stat tiles or marquee any more. The latest dashboard is the featured first card in #dashboards.
-- Each week update in the hero: `<b id="next-topic">` (next topic) and `data-latest="YYYY-MM-DD"` on `.next-count` (date of the newest dashboard). Keep the single "Get it every week, free" button.
+- Each week update in the hero meta row: `<span id="next-topic">` (next topic) and `data-latest="YYYY-MM-DD"` on `#meta-when` (date of the newest dashboard). The count and sources update automatically. Keep the single "Get it every week, free" button.
 - Dashboard pages: dashboards.js builds the "On this page" contents and numbers each chart section automatically from every panel/.ph that has an .eyebrow and an h2/h3 between the takeaways and the downloads. Give every chart section a short eyebrow (2-5 words) so the contents read well.
 
 ## Homepage polish (Dec 2026)
