@@ -153,13 +153,18 @@ document.addEventListener("click", (e) => {
   tk.querySelector(".takeaways").appendChild(nav);
 })();
 
-/* Homepage trust line: live dashboard count + most-cited sources (assets/site-stats.js, rebuilt by tools/build_seo.py) */
+/* Homepage hero meta: live dashboard count, next-issue timing, most-cited sources (assets/site-stats.js) */
 (() => {
-  const el = document.getElementById("trust"); if (!el) return;
-  const n = (window.DDW || []).length, src = window.DDW_SOURCES || [];
-  const list = src.length > 1 ? src.slice(0, -1).join(", ") + " and " + src[src.length - 1] : src.join("");
-  const lst = src.length > 1 ? src.join(", ") : list;
-  el.innerHTML = `<b>${n} dashboards</b><span class="sep">·</span>Data from ${lst} and more<span class="sep">·</span>Every number linked to its source`;
+  const c = document.getElementById("meta-count"); if (!c) return;
+  c.textContent = (window.DDW || []).length || c.textContent;
+  const s = document.getElementById("meta-src"), src = (window.DDW_SOURCES || []).slice(0, 3);
+  if (s && src.length) s.textContent = src.join(", ");
+  const w = document.getElementById("meta-when");
+  if (w && w.dataset.latest) {
+    const next = new Date(w.dataset.latest + "T05:00:00Z"); next.setUTCDate(next.getUTCDate() + 7);
+    const days = Math.ceil((next - Date.now()) / 864e5);
+    w.textContent = days > 1 ? `in ${days} days` : days === 1 ? "tomorrow" : "this week";
+  }
 })();
 
 /* Hero: show this week's dashboard (cloned from the first card) so real data is visible in the first screen.

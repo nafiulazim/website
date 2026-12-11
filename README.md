@@ -144,5 +144,5 @@ The featured (first, full-width) card style applies only when no theme filter is
 
 ## Homepage polish (Dec 2026)
 - The hero's right column (#hero-latest) is filled automatically by dashboards.js with a copy of the newest card; in the "All" view that card is hidden from the list (.is-hero). Nothing to update by hand.
-- The trust line (#trust) uses window.DDW length (dashboard count) and window.DDW_SOURCES from assets/site-stats.js, which tools/build_seo.py regenerates. Run tools/build_seo.py for every new dashboard and commit assets/site-stats.js.
+- The hero meta row (#meta-count, #next-topic, #meta-when data-latest, #meta-src) uses window.DDW length (dashboard count) and window.DDW_SOURCES from assets/site-stats.js, which tools/build_seo.py regenerates. Run tools/build_seo.py for every new dashboard and commit assets/site-stats.js.
 - Logo subtitle is "Dev Data Weekly" on every page (not "Data Storyteller").
