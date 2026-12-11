@@ -34,3 +34,18 @@ open(f'{ROOT}/sitemap.xml','w').write('<?xml version="1.0" encoding="UTF-8"?>\n<
   ''.join(f'<url><loc>{u}</loc><lastmod>{m}</lastmod><priority>{p}</priority></url>\n' for u,m,p in urls)+'</urlset>\n')
 open(f'{ROOT}/robots.txt','w').write(f'User-agent: *\nAllow: /\nDisallow: /subscribed/\n\nSitemap: {SITE}/sitemap.xml\n')
 print('sitemap urls:',len(urls))
+
+# --- Trust line data for the homepage: organisations most cited across all dashboards ---
+ORGS=[("UNICEF",r"UNICEF"),("WHO",r"\bWHO\b|World Health Organization"),("OCHA",r"OCHA"),("UNAIDS",r"UNAIDS"),
+ ("the World Bank",r"World Bank"),("OECD",r"OECD"),("UNHCR",r"UNHCR"),("UNEP",r"UNEP"),("UNODC",r"UNODC"),("UN Women",r"UN Women"),
+ ("IOM",r"\bIOM\b"),("WFP",r"\bWFP\b|World Food Programme"),("FAO",r"\bFAO\b"),("UNFPA",r"UNFPA"),("the Global Fund",r"Global Fund"),
+ ("Climate Policy Initiative",r"Climate Policy Initiative"),("UNFCCC",r"UNFCCC"),("UN DESA",r"UN DESA|Population Division")]
+cnt={}
+for p in issues:
+    s=open(p,encoding='utf-8').read();srcs=' '.join(re.findall(r'data-src="([^"]*)"',s))
+    for name,rx in ORGS:
+        if re.search(rx,srcs): cnt[name]=cnt.get(name,0)+1
+order=[n for n,_ in ORGS]
+top=[k for k,_ in sorted(cnt.items(),key=lambda x:(-x[1],order.index(x[0])))][:6]
+open(f'{ROOT}/assets/site-stats.js','w').write('window.DDW_SOURCES='+json.dumps(top)+';\n')
+print('top sources:',top)

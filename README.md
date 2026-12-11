@@ -141,3 +141,8 @@ The featured (first, full-width) card style applies only when no theme filter is
 - The hero has NO "latest" tile, stat tiles or marquee any more. The latest dashboard is the featured first card in #dashboards.
 - Each week update in the hero: `<b id="next-topic">` (next topic) and `data-latest="YYYY-MM-DD"` on `.next-count` (date of the newest dashboard). Keep the single "Get it every week, free" button.
 - Dashboard pages: dashboards.js builds the "On this page" contents and numbers each chart section automatically from every panel/.ph that has an .eyebrow and an h2/h3 between the takeaways and the downloads. Give every chart section a short eyebrow (2-5 words) so the contents read well.
+
+## Homepage polish (Dec 2026)
+- The hero's right column (#hero-latest) is filled automatically by dashboards.js with a copy of the newest card; in the "All" view that card is hidden from the list (.is-hero). Nothing to update by hand.
+- The trust line (#trust) uses window.DDW length (dashboard count) and window.DDW_SOURCES from assets/site-stats.js, which tools/build_seo.py regenerates. Run tools/build_seo.py for every new dashboard and commit assets/site-stats.js.
+- Logo subtitle is "Dev Data Weekly" on every page (not "Data Storyteller").
