@@ -342,3 +342,31 @@ body:has(.hero),body:has(.d-hero){background:linear-gradient(#131c2c 0 220px,var
 .rn-lab{font:600 11px var(--mono,monospace);letter-spacing:.12em;text-transform:uppercase;color:var(--tc,var(--teal))}
 .rn-t{flex:1 1 220px;font-weight:600;font-size:15px;line-height:1.35}
 .rn-go{color:var(--tc,var(--teal));font-weight:700}
+
+/* ===== Redesign Dec 2026: calmer, editorial, minimal ===== */
+.eyebrow-plain{font:600 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--teal)}
+.hero{padding-bottom:clamp(56px,8vw,96px)}
+.hero h1{font-size:clamp(44px,6.4vw,92px);line-height:.98;margin:18px 0 0}
+.hero .lede{max-width:34em;font-size:clamp(17px,1.5vw,20px);line-height:1.6;color:var(--muted);margin-top:22px}
+.hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:30px}
+.next-line{margin:0;font-size:14px;color:var(--muted)}
+.next-line b{color:var(--fg);font-weight:600}
+.next-count{display:inline-flex;gap:6px;margin-left:8px;font:500 12px var(--mono);color:var(--dim)}
+.next-count b{color:var(--teal);font-weight:700}
+.byline-hero{margin:26px 0 0;font-size:13px;color:var(--dim)}
+.nav ul a.nav-sub{border:1px solid var(--line-2);border-radius:999px;padding:6px 14px;color:var(--fg)}
+.nav ul a.nav-sub:hover{border-color:var(--teal);color:var(--teal)}
+/* sections: more air, consistent headings */
+section.gut{padding-block:clamp(64px,9vw,112px)}
+.sec-head{margin-bottom:clamp(28px,4vw,44px)}
+.sec-head h2{font-size:clamp(30px,3.6vw,46px);letter-spacing:-.02em}
+/* cards: quieter surfaces */
+.cards{gap:clamp(18px,2.2vw,28px)}
+.cards .card{box-shadow:none;border:1px solid var(--line);transition:border-color .25s,transform .25s}
+.cards .card:hover{border-color:var(--line-2);transform:translateY(-3px)}
+.cards .card .thumb{border:0}
+.cards .card p{color:var(--muted)}
+.panel{box-shadow:none}
+.ftbar{margin-top:0}
+.fpill{min-height:36px;font-size:13px;padding:0 14px}
+@media (max-width:700px){.globe-wrap{display:none}.hero{padding-bottom:48px}}
