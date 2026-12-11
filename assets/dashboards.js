@@ -128,3 +128,27 @@ document.addEventListener("click", (e) => {
   sec.innerHTML = `<div class="wrap"><a class="read-next t-${next.topic}" href="${next.url}"><span class="rn-lab">${label}</span><span class="rn-t">${e(next.title)}</span><span class="rn-go" aria-hidden="true">→</span></a></div>`;
   anchor.parentNode.insertBefore(sec, anchor);
 })();
+
+/* "On this page": numbered chart sections + a simple contents row under the key takeaways */
+(() => {
+  const tk = document.querySelector(".takeaways-sec"); if (!tk || document.querySelector(".toc")) return;
+  const stop = document.querySelector(".rn-sec") || document.querySelector(".reuse")?.closest("section");
+  const secs = []; let n = tk.nextElementSibling;
+  while (n && n !== stop) {
+    if (n.tagName === "SECTION") n.querySelectorAll(".panel, .ph").forEach((p) => {
+      const ey = p.querySelector(":scope > .eyebrow, :scope > div > .eyebrow"), h = p.querySelector("h2, h3");
+      if (ey && h && !p.closest(".takeaways") && !secs.some((s) => s.el.contains(p))) secs.push({ el: p, ey, h });
+    });
+    n = n.nextElementSibling;
+  }
+  if (secs.length < 2) return;
+  const items = secs.map((s, i) => {
+    const id = s.el.id || "s" + (i + 1); s.el.id = id; s.el.style.scrollMarginTop = "90px";
+    const label = s.ey.textContent.trim();
+    s.ey.innerHTML = `<span class="sec-no">${String(i + 1).padStart(2, "0")}</span>` + s.ey.innerHTML;
+    return `<a href="#${id}"><span>${String(i + 1).padStart(2, "0")}</span>${label}</a>`;
+  });
+  const nav = document.createElement("nav"); nav.className = "toc"; nav.setAttribute("aria-label", "On this page");
+  nav.innerHTML = `<span class="toc-lab">On this page</span>${items.join("")}`;
+  tk.querySelector(".takeaways").appendChild(nav);
+})();
