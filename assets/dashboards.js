@@ -188,6 +188,8 @@ document.addEventListener("click", (e) => {
   const present = [...new Set(D.flatMap((d) => [d.topic, ...(d.also || [])]))].filter((k) => T[k]);
   bar.innerHTML = `<button type="button" class="fpill on" data-k="all">All</button>` + present.map((k) => `<button type="button" class="fpill t-${k}" data-k="${k}">${T[k].icon} ${e(T[k].label)}</button>`).join("");
   let topic = "all";
+  try { const p = new URLSearchParams(location.search).get("q"); if (p) q.value = p; } catch (_) {}
+  if (location.hash === "#search") setTimeout(() => q.focus(), 50);
   const fmt = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
   const month = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
   function render() {
