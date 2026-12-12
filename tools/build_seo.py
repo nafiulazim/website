@@ -11,7 +11,7 @@ def put(path,data):
     s=re.sub(r'\n?<script type="application/ld\+json" id="seo-ld">.*?</script>','',s,flags=re.S)
     tag='<script type="application/ld+json" id="seo-ld">'+json.dumps(data,ensure_ascii=False)+'</script>'
     s=s.replace('</head>',tag+'\n</head>',1);open(path,'w',encoding='utf-8').write(s)
-urls=[(SITE+'/',datetime.date.today().isoformat(),'1.0')]
+urls=[(SITE+'/',datetime.date.today().isoformat(),'1.0'),(SITE+'/dashboards/',datetime.date.today().isoformat(),'0.9')]
 issues=sorted(glob.glob(f'{ROOT}/devdataweekly/issues/*/index.html'))
 for p in issues:
     slug=p.split('/')[-2];url=f'{SITE}/devdataweekly/issues/{slug}/';s=open(p,encoding='utf-8').read()
@@ -49,4 +49,9 @@ order=[n for n,_ in ORGS]
 top=[k for k,_ in sorted(cnt.items(),key=lambda x:(-x[1],order.index(x[0])))][:6]
 open(f'{ROOT}/assets/site-stats.js','w').write('window.DDW_SOURCES='+json.dumps(top)+';\nwindow.DDW_ORG_COUNT='+str(len(cnt))+';\n')
 print('organisations:',len(cnt))
+imgs={}
+for p in issues:
+    slug=p.split('/')[-2];h=open(p,encoding='utf-8').read();m=re.search(r'property="og:image" content="([^"]+)"',h)
+    if m: imgs[f'/devdataweekly/issues/{slug}/']=m.group(1).replace(SITE,'')
+open(f'{ROOT}/assets/site-stats.js','a').write('window.DDW_IMG='+json.dumps(imgs)+';\n')
 print('top sources:',top)
