@@ -178,3 +178,50 @@ document.addEventListener("click", (e) => {
   c.prepend(lab);
   box.appendChild(c);
 })();
+
+/* Archive page (/dashboards/): search + topic filter + compact list grouped by month */
+(() => {
+  const list = document.getElementById("arch-list"); if (!list) return;
+  const D = (window.DDW || []).slice().sort((a, b) => (a.date < b.date ? 1 : -1)), T = window.DDW_TOPICS || {}, R = window.DDW_REGIONS || {}, IMG = window.DDW_IMG || {};
+  const e = (x) => String(x).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  const q = document.getElementById("arch-q"), bar = document.getElementById("arch-topics"), st = document.getElementById("arch-status");
+  const present = [...new Set(D.flatMap((d) => [d.topic, ...(d.also || [])]))].filter((k) => T[k]);
+  bar.innerHTML = `<button type="button" class="fpill on" data-k="all">All</button>` + present.map((k) => `<button type="button" class="fpill t-${k}" data-k="${k}">${T[k].icon} ${e(T[k].label)}</button>`).join("");
+  let topic = "all";
+  const fmt = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric", timeZone: "UTC" });
+  const month = (d) => new Date(d + "T00:00:00Z").toLocaleDateString("en-GB", { month: "long", year: "numeric", timeZone: "UTC" });
+  function render() {
+    const words = (q.value || "").toLowerCase().trim().split(/\s+/).filter(Boolean);
+    const hits = D.filter((d) => {
+      if (topic !== "all" && d.topic !== topic && !(d.also || []).includes(topic)) return false;
+      const hay = [d.title, d.summary, R[d.region], ...[d.topic, ...(d.also || [])].map((k) => T[k] && T[k].label)].join(" ").toLowerCase();
+      return words.every((w) => hay.includes(w));
+    });
+    let html = "", cur = "";
+    hits.forEach((d) => {
+      const m = month(d.date); if (m !== cur) { html += `${cur ? "</ul>" : ""}<h2 class="arch-month">${m}</h2><ul class="arch-ul">`; cur = m; }
+      const tags = [d.topic, ...(d.also || [])].filter((k) => T[k]).map((k) => `<span class="ttag t-${k}">${T[k].icon} ${e(T[k].label.split(" & ")[0])}</span>`).join("");
+      html += `<li><a class="arch-row" href="${d.url}">${IMG[d.url] ? `<img src="${IMG[d.url]}" alt="" loading="lazy" width="168" height="88">` : `<span class="arch-ph"></span>`}<span class="arch-body"><span class="arch-meta">#${String(d.n).padStart(2, "0")} · ${fmt(d.date)}</span><span class="arch-t">${e(d.title)}</span><span class="arch-s">${e(d.summary || "")}</span><span class="arch-tags">${tags}</span></span><span class="arch-go" aria-hidden="true">→</span></a></li>`;
+    });
+    list.innerHTML = html + (cur ? "</ul>" : "") || "";
+    if (!hits.length) list.innerHTML = `<p class="arch-empty">No dashboards match that yet. Try another word, or <a href="#" id="arch-reset">show all</a>.</p>`;
+    st.textContent = topic === "all" && !words.length ? `${D.length} dashboards` : `${hits.length} of ${D.length} dashboards`;
+    const r = document.getElementById("arch-reset"); if (r) r.onclick = (ev) => { ev.preventDefault(); q.value = ""; topic = "all"; sync(); render(); };
+  }
+  function sync() { bar.querySelectorAll(".fpill").forEach((b) => b.classList.toggle("on", b.dataset.k === topic)); }
+  bar.addEventListener("click", (ev) => { const b = ev.target.closest(".fpill"); if (!b) return; topic = b.dataset.k; sync(); render(); });
+  q.addEventListener("input", render);
+  const p = new URLSearchParams(location.search); if (p.get("q")) q.value = p.get("q"); if (p.get("topic") && T[p.get("topic")]) { topic = p.get("topic"); sync(); }
+  render();
+})();
+
+/* Homepage: show the latest 6 in the "All" view, with a link to the full archive */
+(() => {
+  const cards = document.querySelector("#dashboards .cards"); if (!cards || document.getElementById("see-all")) return;
+  const LIMIT = 6, live = [...cards.querySelectorAll(".card:not(.soon)")];
+  live.forEach((c, i) => { if (i >= LIMIT) c.classList.add("over-limit"); });
+  const n = (window.DDW || []).length || live.length;
+  const a = document.createElement("div"); a.id = "see-all"; a.className = "see-all";
+  a.innerHTML = `<a class="btn btn-ghost" href="/dashboards/">See all ${n} dashboards <span class="arr">→</span></a>`;
+  cards.after(a);
+})();
