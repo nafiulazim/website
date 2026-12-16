@@ -121,7 +121,7 @@ h3.h3s{font-size:20px;margin:8px 0 4px}
 .fpill{min-height:40px}
 .fstat{font-size:13px;color:var(--dim);margin:0 0 14px}
 .rk{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-.rk li{display:grid;grid-template-columns:minmax(92px,150px) minmax(0,1fr) minmax(76px,auto);gap:12px;align-items:center;font-size:14px;border-radius:8px}
+.rk li{display:grid;grid-template-columns:minmax(92px,150px) minmax(0,1fr) 92px;gap:12px;align-items:center;font-size:14px;border-radius:8px}
 .rk li .n{color:var(--fg);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .rk li .n small{color:var(--dim);font-family:var(--mono);font-size:11px;margin-right:6px}
 .rk li .t{height:28px;border-radius:7px;background:rgba(var(--w),.05);overflow:hidden}
@@ -130,7 +130,7 @@ h3.h3s{font-size:20px;margin:8px 0 4px}
 .rk li b{font-family:var(--display);font-size:16px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
 .rk li:hover .t i,.rk li:focus-visible .t i{filter:brightness(1.12)}
 .rk li:focus-visible{outline:2px solid var(--issue);outline-offset:3px}
-@media (max-width:480px){.rk li{grid-template-columns:86px minmax(0,1fr) auto;gap:8px;font-size:13px}.rk li b{font-size:14px}}
+@media (max-width:480px){.rk li{grid-template-columns:86px minmax(0,1fr) 78px;gap:8px;font-size:13px}.rk li b{font-size:14px}}
 
 /* D · split: hosting + resettlement */
 .split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
@@ -171,26 +171,30 @@ h3.h3s{font-size:20px;margin:8px 0 4px}
 .slope text{font-family:var(--display);font-weight:800;font-size:15px;fill:var(--fg)}
 .slope text.yr{font-family:var(--mono);font-weight:400;font-size:11px;fill:var(--dim)}
 
-/* F · story column */
-.story{max-width:760px;margin-inline:auto}
-.story .big{font-family:var(--display);font-size:clamp(56px,9vw,96px);font-weight:800;letter-spacing:-.05em;line-height:.9;color:var(--issue);display:inline-block;border-radius:10px}
-.nest{display:grid;gap:12px;margin:22px 0 6px}
-.nr{display:grid;gap:5px}
-.nr .l{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted)}
-.nr .l b{font-family:var(--display);font-size:17px;color:var(--fg);white-space:nowrap}
-.nr .t{height:30px;border-radius:8px;background:rgba(var(--w),.05);overflow:hidden}
-.nr .t i{display:block;height:100%;border-radius:8px;background:var(--issue);transition:filter .2s,transform 1s var(--ease);transform-origin:left}
-.nr.n2 .t i{background:rgba(var(--issue-rgb),.7)} .nr.n3 .t i{background:rgba(var(--issue-rgb),.5)} .nr.n4 .t i{background:rgba(var(--issue-rgb),.5)}
-.nr .t i:hover,.nr .t i:focus-visible{filter:brightness(1.12);outline:none}
-.nr .t i:focus-visible{box-shadow:0 0 0 2px var(--fg)}
-.js [data-anim] .nr .t i{transform:scaleX(0)}
-.js [data-anim].in .nr .t i{transform:none}
-.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
-@media (max-width:520px){.duo{grid-template-columns:1fr}}
-.duo>div{padding:14px 16px;border-radius:12px;border:1px solid var(--line)}
-.duo b{display:block;font-family:var(--display);font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-bottom:6px}
-.duo span{font-size:14px;color:var(--muted)}
-.story hr{border:0;border-top:1px solid var(--line);margin:28px 0 20px}
+/* F · full-width story panels: bar list + side cards, matching sections 1–3 */
+.hb{list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.hb li{display:grid;grid-template-columns:minmax(104px,150px) minmax(0,1fr) 76px;gap:12px;align-items:center;font-size:14px;border-radius:8px}
+.hb li .n{color:var(--fg);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hb li.sub .n{color:var(--muted);padding-left:14px;position:relative}
+.hb li.sub .n::before{content:"";position:absolute;left:2px;top:2px;width:7px;height:8px;border-left:1.5px solid var(--line-2);border-bottom:1.5px solid var(--line-2)}
+.hb li .t{height:30px;border-radius:7px;background:rgba(var(--w),.05);overflow:hidden}
+.hb li .t i{display:block;height:100%;min-width:2px;border-radius:7px;background:rgba(var(--issue-rgb),.6);transform-origin:left;transition:transform 1s var(--ease),filter .2s}
+.hb li:first-child .t i{background:var(--issue)}
+.hb li b{font-family:var(--display);font-size:16px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.hb li:hover .t i,.hb li:focus-visible .t i{filter:brightness(1.12)}
+.hb li:focus-visible{outline:2px solid var(--issue);outline-offset:3px}
+.js [data-anim] .hb .t i{transform:scaleX(0)}
+.js [data-anim].in .hb .t i{transform:none}
+@media (max-width:480px){.hb li{grid-template-columns:100px minmax(0,1fr) 62px;gap:8px;font-size:13px}.hb li b{font-size:14px}}
+.side{display:grid;gap:12px;align-content:start}
+.side .card{padding:14px 16px;border-radius:12px;border:1px solid var(--line);display:grid;gap:4px}
+.side .card b{font-family:var(--display);font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1}
+.side .card span{font-size:14px;color:var(--muted)}
+.side .card:hover,.side .card:focus-visible{border-color:var(--issue);outline:none}
+.mig{margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+.mig h3{margin:6px 0 0}
+.mlab{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--issue)}
+.mig .strip{margin-top:12px;padding-top:0;border-top:0}
 </style>
 <script type="application/ld+json" id="seo-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "117.8 million people were forcibly displaced at the end of 2025. 39% of refugees are children.", "description": "117.8 million people were forcibly displaced at the end of 2025; 39% of refugees are children. Refugee statistics, hosts and returns: interactive dashboard.", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Person", "name": "Nafiul Azim", "url": "https://nafiulazim.com/", "jobTitle": "International development professional", "sameAs": ["https://www.linkedin.com/in/nafiulazimsiam/"]}, "publisher": {"@type": "Person", "name": "Nafiul Azim", "url": "https://nafiulazim.com/", "jobTitle": "International development professional", "sameAs": ["https://www.linkedin.com/in/nafiulazimsiam/"]}, "image": "https://nafiulazim.com/devdataweekly/issues/2026-12-16-forced-displacement-refugees/og.jpg", "url": "https://nafiulazim.com/devdataweekly/issues/2026-12-16-forced-displacement-refugees/", "mainEntityOfPage": "https://nafiulazim.com/devdataweekly/issues/2026-12-16-forced-displacement-refugees/", "isPartOf": {"@type": "CreativeWorkSeries", "name": "Dev Data Weekly", "url": "https://nafiulazim.com/#dashboards"}, "citation": ["Calculated from UNHCR, Global Trends: Forced Displacement in 2025", "IOM Missing Migrants Project annual report 2025", "UN DESA Population Division, International Migrant Stock 2024: Key facts and figures", "UNHCR, Global Trends: Forced Displacement in 2025"], "inLanguage": "en"}, {"@type": "Dataset", "name": "117.8 million people were forcibly displaced at the end of 2025. 39% of refugees are children.", "description": "117.8 million people were forcibly displaced at the end of 2025; 39% of refugees are children. Refugee statistics, hosts and returns: interactive dashboard.", "url": "https://nafiulazim.com/devdataweekly/issues/2026-12-16-forced-displacement-refugees/", "creator": {"@type": "Person", "name": "Nafiul Azim", "url": "https://nafiulazim.com/", "jobTitle": "International development professional", "sameAs": ["https://www.linkedin.com/in/nafiulazimsiam/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "datePublished": "2026-12-16", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://nafiulazim.com/devdataweekly/issues/2026-12-16-forced-displacement-refugees/data.csv"}]}]}</script>
 </head>
@@ -333,47 +337,61 @@ h3.h3s{font-size:20px;margin:8px 0 4px}
 </section>
 
 <section class="tight gut">
-  <div class="wrap panel reveal story">
-    <span class="eyebrow">Migrant deaths 2025</span>
-    <h2 style="margin-top:8px;font-size:clamp(26px,3.4vw,40px)">At least 7,904 people died or went missing on migration routes in 2025</h2>
-    <p class="subp" style="margin-top:8px">Deaths and disappearances recorded by IOM's Missing Migrants Project. IOM calls this a minimum: many deaths are never recorded, and aid cuts in 2025 left some suspected cases unverified.</p>
-    <span class="big" data-tip="Deaths and disappearances on migration routes worldwide, 2025: 7,904 (down from about 9,200 in 2024, the highest on record)" data-src="IOM Missing Migrants Project annual report 2025 (21 Apr 2026), as reported by Al Jazeera, Euronews and Dawn">7,904</span>
-    <div class="nest" data-anim role="group" aria-label="Nested bars: 7,904 deaths and disappearances worldwide in 2025; some 3,400 on sea routes to Europe, of which 1,330 on the central Mediterranean; nearly 900 in the Bay of Bengal and Andaman Sea.">
-      <div class="nr"><div class="l"><span>Worldwide</span><b>7,904</b></div><div class="t"><i style="width:100%" data-tip="Deaths and disappearances on migration routes worldwide, 2025: 7,904" data-src="IOM Missing Migrants Project annual report 2025 (21 Apr 2026), as reported by Al Jazeera, Euronews and Dawn"></i></div></div>
-      <div class="nr n2"><div class="l"><span>Sea routes to Europe (43%)</span><b>~3,400</b></div><div class="t"><i style="width:43.016%" data-tip="Deaths and disappearances on sea routes to Europe, 2025: some 3,400, 43% of the global total (calculated: 3,400 ÷ 7,904)" data-src="IOM Missing Migrants Project annual report 2025 (21 Apr 2026), as reported by Euronews and EMN Belgium"></i></div></div>
-      <div class="nr n3"><div class="l"><span>of which central Mediterranean</span><b>1,330</b></div><div class="t"><i style="width:16.827%" data-tip="Deaths and disappearances on the central Mediterranean route, 2025: 1,330" data-src="IOM Missing Migrants Project annual report 2025 (21 Apr 2026), as reported by Euronews and EMN Belgium"></i></div></div>
-      <div class="nr n4"><div class="l"><span>Bay of Bengal and Andaman Sea</span><b>~900</b></div><div class="t"><i style="width:11.387%" data-tip="Deaths and disappearances in the Bay of Bengal and Andaman Sea, 2025: nearly 900, the deadliest year on record for this route, used almost exclusively by Rohingya refugees" data-src="IOM Missing Migrants Project annual report 2025 (21 Apr 2026), as reported by Euronews and EMN Belgium"></i></div></div>
+  <div class="wrap panel reveal">
+    <div class="ph"><div><span class="eyebrow">Migrant deaths 2025</span><h2>At least 7,904 people died or went missing on migration routes in 2025</h2><p>Deaths and disappearances recorded by IOM's Missing Migrants Project. IOM calls this a minimum: many deaths are never recorded, and aid cuts in 2025 left some suspected cases unverified.</p></div><span class="chip">IOM · Apr 2026</span></div>
+    <div class="lead">
+      <div>
+        <h3 class="h3s" style="margin-top:0">Where people died, 2025</h3>
+        <p class="subp">Deaths and disappearances on selected routes, compared with the world total. Bars to scale.</p>
+        <ol class="hb" data-anim aria-label="Bars: 7,904 deaths and disappearances worldwide in 2025; some 3,400 on sea routes to Europe, of which 1,330 on the central Mediterranean; nearly 900 in the Bay of Bengal and Andaman Sea.">
+          <li data-tip="Deaths and disappearances on migration routes worldwide, 2025: 7,904" data-src="IOM Missing Migrants Project annual report 2025 (21 Apr 2026), as reported by Al Jazeera, Euronews and Dawn"><span class="n">Worldwide</span><span class="t"><i style="width:100%"></i></span><b>7,904</b></li>
+          <li data-tip="Deaths and disappearances on sea routes to Europe, 2025: some 3,400, 43% of the global total (calculated: 3,400 ÷ 7,904)" data-src="IOM Missing Migrants Project annual report 2025 (21 Apr 2026), as reported by Euronews and EMN Belgium"><span class="n">Sea to Europe</span><span class="t"><i style="width:43.016%"></i></span><b>~3,400</b></li>
+          <li class="sub" data-tip="Deaths and disappearances on the central Mediterranean route, 2025: 1,330 (part of the sea routes to Europe)" data-src="IOM Missing Migrants Project annual report 2025 (21 Apr 2026), as reported by Euronews and EMN Belgium"><span class="n">Central Med.</span><span class="t"><i style="width:16.827%"></i></span><b>1,330</b></li>
+          <li data-tip="Deaths and disappearances in the Bay of Bengal and Andaman Sea, 2025: nearly 900, the deadliest year on record for this route, used almost exclusively by Rohingya refugees" data-src="IOM Missing Migrants Project annual report 2025 (21 Apr 2026), as reported by Euronews and EMN Belgium"><span class="n">Bay of Bengal</span><span class="t"><i style="width:11.387%"></i></span><b>~900</b></li>
+        </ol>
+        <p class="note">Sea routes to Europe made up 43% of the global total. "Bay of Bengal" includes the Andaman Sea, a route used almost only by Rohingya refugees (see the next section).</p>
+      </div>
+      <div class="side">
+        <div class="born" data-tip="Deaths and disappearances on migration routes worldwide, 2025: 7,904 (down from about 9,200 in 2024, the highest on record)" data-src="IOM Missing Migrants Project annual report 2025 (21 Apr 2026), as reported by Al Jazeera, Euronews and Dawn"><b>7,904</b><span>deaths and disappearances in 2025, down from about 9,200 in 2024, the highest on record.</span></div>
+        <div class="card" data-tip="Deaths and disappearances on migration routes recorded since 2014: more than 80,000" data-src="IOM Missing Migrants Project annual report 2025 (21 Apr 2026), as reported by Al Jazeera, Euronews and Dawn"><b>80,000+</b><span>deaths and disappearances recorded since 2014</span></div>
+        <div class="card" data-tip="Family members estimated to be directly affected by deaths and disappearances on migration routes: about 340,000" data-src="IOM Missing Migrants Project annual report 2025 (21 Apr 2026), as reported by Al Jazeera, Euronews and Dawn"><b>~340,000</b><span>family members directly affected (IOM estimate)</span></div>
+      </div>
     </div>
-    <div class="duo">
-      <div data-tip="Deaths and disappearances on migration routes recorded since 2014: more than 80,000" data-src="IOM Missing Migrants Project annual report 2025 (21 Apr 2026), as reported by Al Jazeera, Euronews and Dawn"><b>80,000+</b><span>deaths and disappearances recorded since 2014</span></div>
-      <div data-tip="Family members estimated to be directly affected by deaths and disappearances on migration routes: about 340,000" data-src="IOM Missing Migrants Project annual report 2025 (21 Apr 2026), as reported by Al Jazeera, Euronews and Dawn"><b>~340,000</b><span>family members directly affected (IOM estimate)</span></div>
+    <div class="mig">
+      <span class="mlab">International migrants</span>
+      <h3 class="h3s">304 million people live outside their country of birth</h3>
+      <div class="strip">
+        <div data-tip="International migrants worldwide, 2024: 304 million, nearly double the estimated 154 million in 1990" data-src="UN DESA Population Division, International Migrant Stock 2024: Key facts and figures"><b>304M</b><span>international migrants in 2024, nearly double 1990</span></div>
+        <div data-tip="International migrants as a share of the world population, 2024: 3.7% (2.9% in 1990)" data-src="UN DESA Population Division, International Migrant Stock 2024: Key facts and figures"><b>3.7%</b><span>of the world's people are international migrants</span></div>
+        <div data-tip="Women and girls as a share of all international migrants, 2024: 48%" data-src="UN DESA Population Division, International Migrant Stock 2024: Key facts and figures"><b>48%</b><span>of international migrants are women and girls</span></div>
+      </div>
+      <p class="note">Refugees, asylum-seekers and other people forced across borders made up <span class="u" data-tip="People forcibly displaced across international borders (refugees, asylum-seekers, other people in need of international protection), mid-2024: 51.7 million, one in six international migrants" data-src="UN DESA Population Division, International Migrant Stock 2024: Key facts and figures">one in six international migrants (51.7 million) in mid-2024</span>, the highest share since the 1950s, UN DESA reports. Most migrants move for work, family or study.</p>
     </div>
-    <hr>
-    <span class="eyebrow">International migrants</span>
-    <h3 class="h3s">304 million people live outside their country of birth</h3>
-    <div class="duo">
-      <div data-tip="International migrants as a share of the world population, 2024: 3.7% (2.9% in 1990)" data-src="UN DESA Population Division, International Migrant Stock 2024: Key facts and figures"><b>3.7%</b><span>of the world's people are international migrants (2024)</span></div>
-      <div data-tip="Women and girls as a share of all international migrants, 2024: 48%" data-src="UN DESA Population Division, International Migrant Stock 2024: Key facts and figures"><b>48%</b><span>of international migrants are women and girls</span></div>
-    </div>
-    <p class="note">Refugees, asylum-seekers and other people forced across borders made up <span class="u" data-tip="People forcibly displaced across international borders (refugees, asylum-seekers, other people in need of international protection), mid-2024: 51.7 million, one in six international migrants" data-src="UN DESA Population Division, International Migrant Stock 2024: Key facts and figures">one in six international migrants (51.7 million) in mid-2024</span>, the highest share since the 1950s, UN DESA reports. Most migrants move for work, family or study.</p>
   </div>
 </section>
 
 <section class="tight gut">
-  <div class="wrap panel reveal story">
-    <span class="eyebrow">Rohingya refugees</span>
-    <h2 style="margin-top:8px;font-size:clamp(26px,3.4vw,40px)">Rohingya: the world's largest stateless group, most of them refugees in Bangladesh</h2>
-    <p class="subp" style="margin-top:8px">Stateless people are not recognised as citizens by any country. The Rohingya have faced decades of persecution in Myanmar; violence in Rakhine State in August 2017 and the ongoing conflict in Myanmar forced many to flee to Bangladesh.</p>
-    <span class="big" data-tip="Rohingya stateless population, end-2025: approximately 1.8 million, 41% of the 4.5 million stateless people reported worldwide" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)">1.8M</span>
-    <p class="subp" style="margin:6px 0 0">stateless Rohingya at the end of 2025: <span class="u" data-tip="Rohingya as a share of the global reported stateless population, end-2025: 41% (of 4.5 million; the true global number is likely much higher)" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)">41% of all stateless people reported worldwide</span>.</p>
-    <h3 class="h3s" style="margin-top:22px">Where stateless Rohingya live, end-2025</h3>
-    <p class="subp">Locations UNHCR reports. Bars to scale. For Myanmar, only those internally displaced are shown; UNHCR does not give the total number of Rohingya in Myanmar.</p>
-    <div class="nest" data-anim role="group" aria-label="Bars: stateless Rohingya at end-2025: about 1.2 million refugees in Bangladesh, 225,200 internally displaced in Myanmar, 125,500 in Malaysia, 22,700 in India, 2,600 in Indonesia."><div class="nr"><div class="l"><span>Bangladesh (refugees)</span><b>~1.2M</b></div><div class="t"><i style="width:100.000%" data-tip="Stateless Rohingya hosted as refugees in Bangladesh, end-2025: an estimated 1.2 million" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"></i></div></div><div class="nr n2"><div class="l"><span>Myanmar (internally displaced)</span><b>225,200</b></div><div class="t"><i style="width:18.767%" data-tip="Stateless Rohingya internally displaced within Myanmar, end-2025: an estimated 225,200 (43% of the 519,600 stateless people reported in Myanmar)" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"></i></div></div><div class="nr n2"><div class="l"><span>Malaysia</span><b>125,500</b></div><div class="t"><i style="width:10.458%" data-tip="Stateless Rohingya reported in Malaysia, end-2025: 125,500" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"></i></div></div><div class="nr n2"><div class="l"><span>India</span><b>22,700</b></div><div class="t"><i style="width:1.892%" data-tip="Stateless Rohingya reported in India, end-2025: 22,700" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"></i></div></div><div class="nr n2"><div class="l"><span>Indonesia</span><b>2,600</b></div><div class="t"><i style="width:0.217%" data-tip="Stateless Rohingya reported in Indonesia, end-2025: 2,600" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"></i></div></div></div>
-    <div class="duo">
-      <div data-tip="Share of stateless Rohingya who are forcibly displaced, end-2025: an estimated 84%" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"><b>84%</b><span>of stateless Rohingya are forcibly displaced (estimate)</span></div>
-      <div data-tip="Rohingya from Myanmar reported as seeking international protection in 2025: 145,900, of whom 136,500 (94%) were biometrically identified in Bangladesh; most arrived in 2024 and 2025" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"><b>145,900</b><span>Rohingya reported as seeking international protection in 2025; 94% were identified in Bangladesh</span></div>
+  <div class="wrap panel reveal">
+    <div class="ph"><div><span class="eyebrow">Rohingya refugees</span><h2>Rohingya: the world's largest stateless group, most of them refugees in Bangladesh</h2><p>Stateless people are not recognised as citizens by any country. The Rohingya have faced decades of persecution in Myanmar; violence in Rakhine State in August 2017 and the ongoing conflict in Myanmar forced many to flee to Bangladesh.</p></div><span class="chip">UNHCR · June 2026</span></div>
+    <div class="lead">
+      <div>
+        <h3 class="h3s" style="margin-top:0">Where stateless Rohingya live, end-2025</h3>
+        <p class="subp">Locations UNHCR reports. Bars to scale. For Myanmar, only people internally displaced are shown; UNHCR does not give the total number of Rohingya in Myanmar.</p>
+        <ol class="hb" data-anim aria-label="Bars: stateless Rohingya at end-2025: about 1.2 million refugees in Bangladesh, 225,200 internally displaced in Myanmar, 125,500 in Malaysia, 22,700 in India, 2,600 in Indonesia.">
+          <li data-tip="Stateless Rohingya hosted as refugees in Bangladesh, end-2025: an estimated 1.2 million" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"><span class="n">Bangladesh</span><span class="t"><i style="width:100%"></i></span><b>~1.2M</b></li>
+          <li data-tip="Stateless Rohingya internally displaced within Myanmar, end-2025: an estimated 225,200 (43% of the 519,600 stateless people reported in Myanmar)" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"><span class="n">Myanmar (IDPs)</span><span class="t"><i style="width:18.767%"></i></span><b>225,200</b></li>
+          <li data-tip="Stateless Rohingya reported in Malaysia, end-2025: 125,500" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"><span class="n">Malaysia</span><span class="t"><i style="width:10.458%"></i></span><b>125,500</b></li>
+          <li data-tip="Stateless Rohingya reported in India, end-2025: 22,700" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"><span class="n">India</span><span class="t"><i style="width:1.892%"></i></span><b>22,700</b></li>
+          <li data-tip="Stateless Rohingya reported in Indonesia, end-2025: 2,600" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"><span class="n">Indonesia</span><span class="t"><i style="width:0.217%"></i></span><b>2,600</b></li>
+        </ol>
+        <p class="note">Bangladesh figures are Rohingya hosted as refugees. Part of their rise reflects better biometric registration, including people who arrived in earlier years (UNHCR). Bangladesh is not in the host-country ranking above because that shows UNHCR's top seven, which ends at 1.3 million.</p>
+      </div>
+      <div class="side">
+        <div class="born" data-tip="Rohingya stateless population, end-2025: approximately 1.8 million, 41% of the 4.5 million stateless people reported worldwide" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"><b>1.8M</b><span>stateless Rohingya at the end of 2025: 41% of all stateless people reported worldwide.</span></div>
+        <div class="card" data-tip="Share of stateless Rohingya who are forcibly displaced, end-2025: an estimated 84%" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"><b>84%</b><span>of stateless Rohingya are forcibly displaced (estimate)</span></div>
+        <div class="card" data-tip="Rohingya from Myanmar reported as seeking international protection in 2025: 145,900, of whom 136,500 (94%) were biometrically identified in Bangladesh; most arrived in 2024 and 2025" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"><b>145,900</b><span>Rohingya reported as seeking international protection in 2025; 94% were identified in Bangladesh</span></div>
+      </div>
     </div>
-    <p class="note">Part of the rise in Bangladesh's figures reflects better biometric registration of Rohingya, including people who arrived in earlier years (UNHCR). The Bay of Bengal and Andaman Sea route shown above, used almost only by Rohingya refugees, had its deadliest year on record in 2025. Bangladesh is not in the host-country ranking because that ranking shows UNHCR's top seven, which ends at 1.3 million.</p>
   </div>
 </section>
 
