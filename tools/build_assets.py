@@ -7,8 +7,8 @@ srv=http.server.ThreadingHTTPServer(('127.0.0.1',8772),functools.partial(http.se
 B='http://127.0.0.1:8772'
 MARK_JS="""() => {
  const ps=[...document.querySelectorAll('.panel')].filter(p=>p.querySelector('h2,h3')&&p.querySelectorAll('[data-tip]').length>=2&&!p.closest('.panel:not(:scope) .panel'));
- return ps.map((p,i)=>{p.setAttribute('data-shot',i+1);const t=p.querySelector('h2,h3').textContent.trim();
-  const src=[...new Set([...p.querySelectorAll('[data-src]')].map(e=>e.dataset.src.split(/[;(,]/)[0].replace(/^Calculated from /,'').trim()))].slice(0,3).join('; ');return {i:i+1,t,src}});}"""
+ return ps.map((p,i)=>{p.setAttribute('data-shot',i+1);const t=p.querySelector('h2,h3').textContent.trim();const tx=p.innerText.slice(0,4000);
+  const src=[...new Set([...p.querySelectorAll('[data-src]')].map(e=>e.dataset.src.split(/[;(,]/)[0].replace(/^Calculated from /,'').trim()))].slice(0,3).join('; ');return {i:i+1,t,src,tx}});}"""
 async def run(slugs):
  async with async_playwright() as p:
   b=await p.chromium.launch()
@@ -35,7 +35,14 @@ async def run(slugs):
    srcs=await pg.evaluate("[...document.querySelectorAll('.sources a[href^=http]')].filter(a=>!a.href.includes('linkedin')).map(a=>[a.textContent.trim(),a.hostname])")
    await pg.close()
    url=f'https://nafiulazim.com/devdataweekly/issues/{k}/'
-   imgs=''.join(f'<figure><img src="charts/chart-{c["i"]}.png"></figure>' for c in info[:2])
+   # pick the 2 charts that best match the headline: numbers from the title found in the chart, then shared words
+   def norm(x): return re.sub(r'[^0-9a-z%. ]',' ',x.lower())
+   tn=set(re.findall(r'\d[\d.,]*%?',title));tw={w for w in norm(title).split() if len(w)>4 and not w[0].isdigit()}
+   def score(c):
+     tx=norm(c['t']+' '+c['tx']);hd=norm(c['t'])
+     return sum(3 if n in c['t'] else 2 for n in tn if n in c['t']+' '+c['tx'])+sum(1 for w in tw if w in hd)
+   pick=sorted(info,key=lambda c:(-score(c),c['i']))[:2]
+   imgs=''.join(f'<figure><img src="charts/chart-{c["i"]}.png"></figure>' for c in pick)
    NEWS=('euronews','aljazeera','dawn.com','reuters','apnews','bbc.','theguardian','devex','thenewhumanitarian','cnn.','nytimes','france24','dw.com','afp.')
    data_src=[t for t,h in srcs if not any(n in h for n in NEWS)];news_src=[t for t,h in srcs if any(n in h for n in NEWS)]
    try: import qrcode
@@ -63,6 +70,6 @@ async def run(slugs):
    pg=await b.new_page();await pg.goto(B+f'/devdataweekly/issues/{k}/brief.html');await pg.wait_for_timeout(800)
    await pg.pdf(path=d+'brief.pdf',format='A4',print_background=True,prefer_css_page_size=True)
    await pg.close();os.remove(d+'brief.html')
-   print(k,'charts:',[(c['i'],c['t']) for c in info])
+   print(k,'| brief uses:',[(c['i'],c['t'][:60]) for c in pick])
   await b.close()
 asyncio.run(run(sys.argv[1:]))
