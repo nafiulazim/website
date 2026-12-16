@@ -1,0 +1,448 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Forced displacement 2025: 117.8M people, 39% of refugees are children · Nafiul Azim</title>
+<link rel="icon" href="/favicon.ico?v=2" sizes="any">
+<link rel="icon" href="/assets/icons/favicon.svg?v=2" type="image/svg+xml">
+<link rel="icon" href="/assets/icons/favicon-32.png?v=2" type="image/png" sizes="32x32">
+<link rel="apple-touch-icon" href="/assets/icons/apple-touch-icon.png?v=2">
+<link rel="manifest" href="/site.webmanifest">
+<meta name="description" content="117.8 million people were forcibly displaced at the end of 2025; 39% of refugees are children. Refugee statistics, hosts and returns: interactive dashboard.">
+<meta property="og:title" content="117.8 million people forcibly displaced at end-2025. 39% of refugees are children.">
+<meta property="og:description" content="Forced displacement fell for the first time in a decade. Who the 117.8 million are, where refugees live, who went home, and the cost of migration in lives. Dev Data Weekly #08.">
+<meta property="og:url" content="https://nafiulazim.com/devdataweekly/issues/2026-12-16-forced-displacement-refugees/">
+<link rel="canonical" href="https://nafiulazim.com/devdataweekly/issues/2026-12-16-forced-displacement-refugees/">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Nafiul Azim · Dev Data Weekly">
+<meta property="og:image" content="https://nafiulazim.com/devdataweekly/issues/2026-12-16-forced-displacement-refugees/og.jpg">
+<meta property="og:image:type" content="image/jpeg"><meta property="og:image:width" content="2400"><meta property="og:image:height" content="1260">
+<meta property="og:image:alt" content="Dev Data Weekly #08: 117.8 million people forcibly displaced at the end of 2025; 39% of refugees are children. A population pyramid of refugees by age and sex: boys under 18 are 20% and girls under 18 are 19% of refugees. Source: UNHCR Global Trends 2025.">
+<meta property="article:author" content="Nafiul Azim">
+<meta name="author" content="Nafiul Azim">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="117.8 million people forcibly displaced at end-2025. 39% of refugees are children.">
+<meta name="twitter:description" content="An interactive look at forced displacement and migration: refugees by age and sex, top host countries, 2025 returns and deaths on migration routes. Dev Data Weekly #08 by Nafiul Azim.">
+<meta name="twitter:image" content="https://nafiulazim.com/devdataweekly/issues/2026-12-16-forced-displacement-refugees/og.jpg">
+<meta name="theme-color" content="#131c2c">
+<script>document.documentElement.setAttribute("data-theme","light")</script>
+
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/assets/site.css?v=50">
+<style>
+/* Issue 08 · Forced displacement and migration — accent: amber. Layout: full-width population-pyramid lead with side comparison column → full-width proportional circles → full-width filterable ranked bars → split: income-group bar + LDC comparison | resettlement gap bars → 4-up slope small multiples → narrow story column (migration-route deaths, nested bars) */
+:root{--issue-d:#f2b54a;--issue-d-rgb:242,181,74;--issue:#b5720a;--issue-rgb:181,114,10;--on-issue:#ffffff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--issue:#f2b54a;--issue-rgb:242,181,74;--on-issue:#0b1322}}
+:root[data-theme="dark"]{--issue:#f2b54a;--issue-rgb:242,181,74;--on-issue:#0b1322}
+.d-hero{padding-block:clamp(48px,8vw,96px) 24px}
+.d-hero .wrap{display:grid;gap:20px}
+.crumbs{display:flex;flex-wrap:wrap;gap:10px;align-items:center;font-size:13px;color:var(--muted)}
+.crumbs a{text-decoration:none;color:var(--muted)} .crumbs a:hover{color:var(--issue)}
+.d-hero h1{font-size:clamp(32px,5.2vw,64px);max-width:22ch}
+.d-hero h1 em{font-style:italic;color:var(--issue)}
+.metaline{display:flex;flex-wrap:wrap;gap:10px}
+.hero-meta{display:flex;flex-wrap:wrap;align-items:center;gap:16px 28px;padding-top:6px}
+section.tight{padding-block:clamp(28px,5vw,56px)}
+.eyebrow{color:var(--issue)}
+.ph{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:baseline;margin-bottom:18px}
+.ph h2{margin-top:8px;font-size:clamp(26px,3.4vw,40px)}
+.ph p{margin:4px 0 0;color:var(--muted);font-size:14px;max-width:70ch}
+.chip{font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;padding:4px 10px;border-radius:999px;border:1px solid rgba(var(--issue-rgb),.4);color:var(--issue);background:rgba(var(--issue-rgb),.08)}
+.sources ol{margin:0;padding-left:18px;color:var(--muted);font-size:14px;display:grid;gap:6px}
+.sources a{color:var(--issue)}
+.note{font-size:13px;color:var(--dim);margin:14px 0 0}
+.note a{color:var(--issue)}
+[data-tip]{cursor:help}
+.u{text-decoration:underline dotted;text-underline-offset:4px}
+h3.h3s{font-size:20px;margin:8px 0 4px}
+.subp{margin:0 0 16px;color:var(--muted);font-size:14px}
+.key{display:flex;flex-wrap:wrap;gap:8px 18px;font-size:13px;color:var(--muted);margin-top:14px}
+.key i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:7px;vertical-align:-1px}
+
+/* A · population pyramid lead */
+.lead{display:grid;grid-template-columns:minmax(0,1.45fr) minmax(250px,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+@media (max-width:900px){.lead{grid-template-columns:1fr}}
+.pyh{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);font-family:var(--mono);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:8px}
+.pyh span:first-child{text-align:right} .pyh span:nth-child(2){text-align:center}
+.pyr{display:grid;gap:10px}
+.pr{display:grid;grid-template-columns:minmax(0,1fr) 64px minmax(0,1fr);align-items:center}
+.pr .pm,.pr .pf{display:flex;align-items:center;height:clamp(52px,7vw,72px)}
+.pr .pm{justify-content:flex-end;padding-left:clamp(44px,6vw,58px)} .pr .pf{padding-right:clamp(44px,6vw,58px)}
+.pr .bw{position:relative;display:block;height:100%}
+.pr .pm .pv{position:absolute;right:calc(100% + 6px);top:50%;transform:translateY(-50%)}
+.pr .pf .pv{position:absolute;left:calc(100% + 6px);top:50%;transform:translateY(-50%)}
+.pr i{display:block;width:100%;height:100%;border-radius:8px;background:rgba(var(--issue-rgb),.38);transition:filter .2s,transform 1s var(--ease)}
+.pr .pm i{border-radius:8px 3px 3px 8px;transform-origin:right} .pr .pf i{border-radius:3px 8px 8px 3px;transform-origin:left}
+.pr.kid i{background:var(--issue)}
+.pr i:hover,.pr i:focus-visible{filter:brightness(1.12);outline:none}
+.pr i:focus-visible{box-shadow:0 0 0 2px var(--fg)}
+.pa{text-align:center;font-family:var(--mono);font-size:13px;color:var(--muted)}
+.pv{font-family:var(--display);font-weight:800;font-size:clamp(15px,2vw,22px);letter-spacing:-.02em;white-space:nowrap}
+.pr.kid .pv{color:var(--issue)}
+.js [data-anim] .pr i{transform:scaleX(0)}
+.js [data-anim].in .pr i{transform:none}
+.cmp{display:grid;gap:18px}
+.cmp h3{font-size:18px;margin:0}
+.cb{display:grid;gap:8px}
+.cbr{display:grid;grid-template-columns:118px minmax(0,1fr) 46px;gap:10px;align-items:center;font-size:14px;color:var(--muted)}
+.cbr .t{height:22px;border-radius:6px;background:rgba(var(--w),.06);overflow:hidden}
+.cbr .t i{display:block;height:100%;border-radius:6px;background:var(--issue)}
+.cbr.ref .t i{background:var(--issue)} .cbr.wld .t i{background:rgba(var(--w),.32)}
+.cbr b{font-family:var(--display);font-size:18px;color:var(--fg);text-align:right}
+.cbr:hover .t i,.cbr:focus-visible .t i{filter:brightness(1.12)}
+.cbr:focus-visible{outline:2px solid var(--issue);outline-offset:3px;border-radius:6px}
+.born{padding:16px 18px;border-radius:14px;background:rgba(var(--issue-rgb),.08);border:1px solid rgba(var(--issue-rgb),.32)}
+.born b{display:block;font-family:var(--display);font-size:clamp(34px,4vw,44px);font-weight:800;letter-spacing:-.035em;line-height:1;color:var(--issue);margin-bottom:6px}
+.born span{font-size:14px;color:var(--muted)}
+
+/* B · proportional circles */
+.circ{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:center;gap:clamp(14px,3vw,36px);--D:clamp(170px,30vw,290px)}
+.cc{margin:0;display:grid;justify-items:center;gap:10px;text-align:center}
+.cw{width:calc(var(--D) * var(--kk,1));display:flex;align-items:flex-end;justify-content:center}
+.cd{display:block;width:calc(var(--D) * var(--k));aspect-ratio:1;border-radius:50%;background:var(--issue);transition:transform .9s var(--ease),filter .2s}
+.c-ref .cd{background:rgba(var(--issue-rgb),.75)} .c-asy .cd{background:rgba(var(--issue-rgb),.55)} .c-oip .cd{background:rgba(var(--issue-rgb),.42)} .c-pal .cd{background:rgba(var(--issue-rgb),.3);box-shadow:inset 0 0 0 2px rgba(var(--issue-rgb),.7)}
+.cd:hover,.cd:focus-visible{filter:brightness(1.12);outline:none}
+.cd:focus-visible{box-shadow:0 0 0 3px var(--fg)}
+.cc figcaption{font-size:13px;color:var(--muted);line-height:1.3;max-width:15ch}
+.cc figcaption b{display:block;font-family:var(--display);font-size:clamp(18px,2.2vw,26px);font-weight:800;color:var(--fg);letter-spacing:-.02em}
+.js [data-anim] .cd{transform:scale(0)}
+.js [data-anim].in .cd{transform:none}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:24px;padding-top:18px;border-top:1px solid var(--line)}
+@media (max-width:700px){.strip{grid-template-columns:1fr}}
+.strip>div{display:grid;gap:2px;padding:10px 14px;border-left:3px solid var(--issue)}
+.strip b{font-family:var(--display);font-size:24px;font-weight:800;letter-spacing:-.02em}
+.strip span{font-size:14px;color:var(--muted)}
+
+/* C · ranked bars with filter */
+.tools{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.fpill.on{background:var(--issue);border-color:var(--issue);color:var(--on-issue)}
+.fpill{min-height:40px}
+.fstat{font-size:13px;color:var(--dim);margin:0 0 14px}
+.rk{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.rk li{display:grid;grid-template-columns:minmax(92px,150px) minmax(0,1fr) minmax(76px,auto);gap:12px;align-items:center;font-size:14px;border-radius:8px}
+.rk li .n{color:var(--fg);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rk li .n small{color:var(--dim);font-family:var(--mono);font-size:11px;margin-right:6px}
+.rk li .t{height:28px;border-radius:7px;background:rgba(var(--w),.05);overflow:hidden}
+.rk li .t i{display:block;height:100%;width:0;border-radius:7px;background:var(--issue);transition:width .7s var(--ease),filter .2s}
+.rk li:nth-child(n+4) .t i{background:rgba(var(--issue-rgb),.6)}
+.rk li b{font-family:var(--display);font-size:16px;font-variant-numeric:tabular-nums;text-align:right;white-space:nowrap}
+.rk li:hover .t i,.rk li:focus-visible .t i{filter:brightness(1.12)}
+.rk li:focus-visible{outline:2px solid var(--issue);outline-offset:3px}
+@media (max-width:480px){.rk li{grid-template-columns:86px minmax(0,1fr) auto;gap:8px;font-size:13px}.rk li b{font-size:14px}}
+
+/* D · split: hosting + resettlement */
+.split{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px}
+@media (max-width:900px){.split{grid-template-columns:1fr}}
+.ib{display:flex;height:46px;border-radius:10px;overflow:hidden;margin:6px 0 4px}
+.ib>div{display:flex;align-items:center;padding:0 10px;font-family:var(--display);font-weight:800;font-size:16px;white-space:nowrap;transition:filter .2s}
+.ib .lmic{background:var(--issue);color:var(--on-issue)}
+.ib .hic{background:rgba(var(--issue-rgb),.3);color:var(--fg)}
+.ib .unc{background:rgba(var(--w),.14);padding:0}
+.ib>div:hover,.ib>div:focus-visible{filter:brightness(1.1);outline:none}
+.ib>div:focus-visible{box-shadow:inset 0 0 0 2px var(--fg)}
+.gb{display:grid;gap:12px;margin-top:20px}
+.gbr{display:grid;gap:5px}
+.gbr .l{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted)}
+.gbr .l b{font-family:var(--display);font-size:18px;color:var(--fg)}
+.gbr .t{height:26px;border-radius:7px;background:rgba(var(--w),.05);overflow:hidden}
+.gbr .t i{display:block;height:100%;min-width:3px;border-radius:7px;background:var(--issue);transition:filter .2s}
+.gbr.mut .t i{background:rgba(var(--w),.35)}
+.gbr .t i:hover,.gbr .t i:focus-visible{filter:brightness(1.12);outline:none}
+.gbr .t i:focus-visible{box-shadow:0 0 0 2px var(--fg)}
+.axis{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;color:var(--dim);margin-top:2px}
+.bigq{font-family:var(--display);font-size:clamp(40px,5vw,60px);font-weight:800;letter-spacing:-.045em;line-height:.95;color:var(--issue);border-radius:8px;justify-self:start;display:inline-block;margin:6px 0 4px}
+
+/* E · slope small multiples */
+.sms{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
+@media (max-width:1100px){.sms{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:560px){.sms{grid-template-columns:1fr}}
+.sm{display:grid;gap:4px;align-content:start}
+.smd{font-family:var(--display);font-size:30px;font-weight:800;letter-spacing:-.03em;color:var(--issue);justify-self:start;border-radius:6px;line-height:1.1}
+.slope{width:100%;height:auto;overflow:visible}
+.slope .base{stroke:var(--line-2);stroke-width:1.5}
+.slope .tick{stroke:var(--line);stroke-width:1;stroke-dasharray:3 3}
+.slope .sl{stroke:var(--issue);stroke-width:3.5;stroke-linecap:round}
+.slope .p0{fill:var(--panel-bg,#fff);stroke:var(--issue);stroke-width:3}
+.slope .p1{fill:var(--issue)}
+.slope circle{transition:r .2s}
+.slope circle:hover,.slope circle:focus{r:9;outline:none}
+.slope text{font-family:var(--display);font-weight:800;font-size:15px;fill:var(--fg)}
+.slope text.yr{font-family:var(--mono);font-weight:400;font-size:11px;fill:var(--dim)}
+
+/* F · story column */
+.story{max-width:760px;margin-inline:auto}
+.story .big{font-family:var(--display);font-size:clamp(56px,9vw,96px);font-weight:800;letter-spacing:-.05em;line-height:.9;color:var(--issue);display:inline-block;border-radius:10px}
+.nest{display:grid;gap:12px;margin:22px 0 6px}
+.nr{display:grid;gap:5px}
+.nr .l{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted)}
+.nr .l b{font-family:var(--display);font-size:17px;color:var(--fg);white-space:nowrap}
+.nr .t{height:30px;border-radius:8px;background:rgba(var(--w),.05);overflow:hidden}
+.nr .t i{display:block;height:100%;border-radius:8px;background:var(--issue);transition:filter .2s,transform 1s var(--ease);transform-origin:left}
+.nr.n2 .t i{background:rgba(var(--issue-rgb),.7)} .nr.n3 .t i{background:rgba(var(--issue-rgb),.5)} .nr.n4 .t i{background:rgba(var(--issue-rgb),.5)}
+.nr .t i:hover,.nr .t i:focus-visible{filter:brightness(1.12);outline:none}
+.nr .t i:focus-visible{box-shadow:0 0 0 2px var(--fg)}
+.js [data-anim] .nr .t i{transform:scaleX(0)}
+.js [data-anim].in .nr .t i{transform:none}
+.duo{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-top:20px}
+@media (max-width:520px){.duo{grid-template-columns:1fr}}
+.duo>div{padding:14px 16px;border-radius:12px;border:1px solid var(--line)}
+.duo b{display:block;font-family:var(--display);font-size:28px;font-weight:800;letter-spacing:-.03em;line-height:1;margin-bottom:6px}
+.duo span{font-size:14px;color:var(--muted)}
+.story hr{border:0;border-top:1px solid var(--line);margin:28px 0 20px}
+</style>
+<script type="application/ld+json" id="seo-ld">{"@context": "https://schema.org", "@graph": [{"@type": "Article", "headline": "117.8 million people were forcibly displaced at the end of 2025. 39% of refugees are children.", "description": "117.8 million people were forcibly displaced at the end of 2025; 39% of refugees are children. Refugee statistics, hosts and returns: interactive dashboard.", "datePublished": "2026-12-16", "dateModified": "2026-12-16", "author": {"@type": "Person", "name": "Nafiul Azim", "url": "https://nafiulazim.com/", "jobTitle": "International development professional", "sameAs": ["https://www.linkedin.com/in/nafiulazimsiam/"]}, "publisher": {"@type": "Person", "name": "Nafiul Azim", "url": "https://nafiulazim.com/", "jobTitle": "International development professional", "sameAs": ["https://www.linkedin.com/in/nafiulazimsiam/"]}, "image": "https://nafiulazim.com/devdataweekly/issues/2026-12-16-forced-displacement-refugees/og.jpg", "url": "https://nafiulazim.com/devdataweekly/issues/2026-12-16-forced-displacement-refugees/", "mainEntityOfPage": "https://nafiulazim.com/devdataweekly/issues/2026-12-16-forced-displacement-refugees/", "isPartOf": {"@type": "CreativeWorkSeries", "name": "Dev Data Weekly", "url": "https://nafiulazim.com/#dashboards"}, "citation": ["Calculated from UNHCR, Global Trends: Forced Displacement in 2025", "IOM Missing Migrants Project annual report 2025", "UN DESA Population Division, International Migrant Stock 2024: Key facts and figures", "UNHCR, Global Trends: Forced Displacement in 2025"], "inLanguage": "en"}, {"@type": "Dataset", "name": "117.8 million people were forcibly displaced at the end of 2025. 39% of refugees are children.", "description": "117.8 million people were forcibly displaced at the end of 2025; 39% of refugees are children. Refugee statistics, hosts and returns: interactive dashboard.", "url": "https://nafiulazim.com/devdataweekly/issues/2026-12-16-forced-displacement-refugees/", "creator": {"@type": "Person", "name": "Nafiul Azim", "url": "https://nafiulazim.com/", "jobTitle": "International development professional", "sameAs": ["https://www.linkedin.com/in/nafiulazimsiam/"]}, "license": "https://creativecommons.org/licenses/by/4.0/", "isAccessibleForFree": true, "datePublished": "2026-12-16", "distribution": [{"@type": "DataDownload", "encodingFormat": "text/csv", "contentUrl": "https://nafiulazim.com/devdataweekly/issues/2026-12-16-forced-displacement-refugees/data.csv"}]}]}</script>
+</head>
+<body>
+<div class="bg-glow"></div><div class="bg-grid"></div><div class="bg-grain"></div>
+
+<nav class="nav gut" aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="/" aria-label="Nafiul Azim, home"><span class="mark" aria-hidden="true"><span><i>NA</i></span></span><span class="word"><b>Nafiul<em>Azim</em></b><small>Dev Data Weekly</small></span></a>
+    <ul>
+      <li><a href="/dashboards/" class="on">Dashboards</a></li>
+      <li><a href="/#about">About</a></li>
+      <li><a href="/#reviews">Reviews</a></li>
+      <li><a class="nav-sub" href="/#subscribe">Subscribe</a></li>
+    </ul>
+    <div class="nav-right"><a class="theme-btn search-btn" href="/dashboards/#search" aria-label="Search dashboards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg></a><a class="cta" href="https://www.linkedin.com/in/nafiulazimsiam/" target="_blank" rel="noopener">LinkedIn <span aria-hidden="true">↗</span></a></div>
+  </div>
+</nav>
+
+<header class="d-hero gut">
+  <div class="wrap">
+    <div class="crumbs reveal"><a href="/dashboards/">← All dashboards</a><span>/</span><span class="mono">Dev Data Weekly #08</span></div>
+    <h1 class="reveal d1">117.8 million people were forcibly displaced at the end of 2025. <em class="serif">39% of refugees are children.</em></h1>
+    <p class="lede reveal d2">Ahead of International Migrants Day on 18 December: who has been forced from home by conflict, violence and persecution, where refugees live, who went home in 2025, and the lives lost on migration routes. Forced displacement fell in 2025 for the first time in a decade, mainly because many people returned, often to unsafe places. Figures from UNHCR's <b>Global Trends</b> report (June 2026), with UN and IOM data on migrants.</p>
+    <div class="hero-meta reveal d3">
+      <a class="byline" href="/#about"><span class="mark sm" aria-hidden="true"><span><i>NA</i></span></span><span class="who"><b>By Nafiul Azim</b><span>International development professional</span></span></a>
+      <div class="metaline"><span class="pill"><span class="dot"></span>Data compiled 16 Dec 2026</span><span class="pill">International Migrants Day</span><span class="ttag t-migration">➜ Migration &amp; Displacement</span><span class="rtag">Global</span></div>
+    </div>
+    <div class="reveal d3"><div class="share" data-share>
+        <span class="share-l">Share</span>
+        <a data-net="linkedin" href="#" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5zM3 9.75h4v11H3zm7 0h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.6 4.78 6v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg></a>
+        <a data-net="x" href="#" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78zm-1.08 16.17h1.7L7.41 4.74H5.59z"/></svg></a>
+        <a data-net="facebook" href="#" aria-label="Share on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.55l.38-3H13.5V8.6c0-.86.24-1.45 1.48-1.45h1.57V4.47A21 21 0 0 0 14.27 4.35c-2.27 0-3.82 1.38-3.82 3.92v2.23H7.9v3h2.55V21z"/></svg></a>
+        <a data-net="whatsapp" href="#" aria-label="Share on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.05-1.33A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.92-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.15c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.17.25-.64.8-.78.97-.14.16-.29.18-.53.06-.25-.12-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.31c-.23.25-.86.84-.86 2.04s.88 2.37 1 2.53c.13.17 1.73 2.64 4.2 3.7.58.26 1.04.41 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.46-.6 1.66-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.17-.47-.29z"/></svg></a>
+        <a data-net="telegram" href="#" aria-label="Share on Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 4.1 2.9 11.3c-1.27.5-1.26 1.22-.23 1.53l4.77 1.49 1.84 5.6c.22.62.11.86.76.86.5 0 .72-.23 1-.5l2.3-2.24 4.79 3.54c.88.49 1.52.24 1.74-.82l3.14-14.8c.32-1.3-.5-1.88-1.5-1.86zM8.6 14.1l9.5-6c.47-.29.9-.13.55.18l-7.97 7.2-.3 3.3z"/></svg></a>
+        <a data-net="email" href="#" aria-label="Share by email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+        <button type="button" data-net="copy" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
+        <button type="button" data-net="native" aria-label="More sharing options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
+      </div></div>
+  </div>
+</header>
+
+<section class="tight gut takeaways-sec"><div class="wrap"><div class="panel takeaways reveal"><span class="eyebrow">Key takeaways</span><ol><li>At the end of 2025, <b>117.8 million</b> people worldwide were forcibly displaced by conflict, violence or persecution, <b>5.4 million</b> fewer than a year earlier. UNHCR says this first fall in a decade came mostly from returns, many to unsafe areas.</li><li>Children (under 18) make up <b>39%</b> of refugees but <b>29%</b> of the world's population, and women and girls are <b>50%</b>. UNHCR estimates that more than <b>2.4 million</b> children were born as refugees between 2018 and 2025.</li><li>Low- and middle-income countries hosted <b>68%</b> of refugees at the end of 2025. In 2025, only <b>81,800</b> refugees were resettled to a new country, about <b>3%</b> of the <b>2.9 million</b> UNHCR said needed it.</li></ol><p class="tk-note">Short on time? That is the story. Hover or tap any chart below for exact values and sources.</p></div></div></section>
+
+<section class="tight gut">
+  <div class="wrap panel reveal">
+    <div class="ph"><div><span class="eyebrow">Refugees by age and sex</span><h2>Refugee children: 39 in every 100 refugees are under 18</h2><p>Refugees and other people in need of international protection under UNHCR's mandate, by age and sex, end-2025. Each bar is a share of all refugees; bars to scale. Children are highlighted.</p></div><span class="chip">UNHCR · June 2026</span></div>
+    <div class="lead">
+      <div>
+        <div class="pyh" aria-hidden="true"><span>Male</span><span>Age</span><span>Female</span></div>
+        <div class="pyr" data-anim role="group" aria-label="Population pyramid of refugees, end-2025. Under 18: boys 20%, girls 19%. Aged 18 to 59: men 28%, women 28%. Aged 60 and over: men 2%, women 3%."><div class="pr"><div class="pm"><span class="bw" style="width:7.143%"><i data-tip="Men aged 60+, share of refugees, end-2025: 2%" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"></i><span class="pv">2%</span></span></div><span class="pa">60+</span><div class="pf"><span class="bw" style="width:10.714%"><i data-tip="Women aged 60+, share of refugees, end-2025: 3%" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"></i><span class="pv">3%</span></span></div></div><div class="pr"><div class="pm"><span class="bw" style="width:100.000%"><i data-tip="Men aged 18–59, share of refugees, end-2025: 28%" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"></i><span class="pv">28%</span></span></div><span class="pa">18–59</span><div class="pf"><span class="bw" style="width:100.000%"><i data-tip="Women aged 18–59, share of refugees, end-2025: 28%" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"></i><span class="pv">28%</span></span></div></div><div class="pr kid"><div class="pm"><span class="bw" style="width:71.429%"><i data-tip="Boys aged 0–17 (under 18), share of refugees, end-2025: 20%" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"></i><span class="pv">20%</span></span></div><span class="pa">0–17</span><div class="pf"><span class="bw" style="width:67.857%"><i data-tip="Girls aged 0–17 (under 18), share of refugees, end-2025: 19%" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"></i><span class="pv">19%</span></span></div></div></div>
+        <div class="key"><span><i style="background:var(--issue)"></i>Children (under 18)</span><span><i style="background:rgba(var(--issue-rgb),.38)"></i>Adults</span></div>
+      </div>
+      <div class="cmp">
+        <div><h3>More children than in the world as a whole</h3><p class="subp" style="margin:4px 0 12px">Share of people who are under 18. Scale 0–50%.</p>
+          <div class="cb">
+            <div class="cbr ref" data-tip="Children (under 18) as a share of refugees, end-2025: 39% (of 35.6 million refugees, people in a refugee-like situation and other people in need of international protection under UNHCR&#x27;s mandate)" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"><span>Refugees</span><span class="t"><i style="width:78%"></i></span><b>39%</b></div>
+            <div class="cbr wld" data-tip="Children (under 18) as a share of the world population, 2025: 29%" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"><span>World population</span><span class="t"><i style="width:58%"></i></span><b>29%</b></div>
+          </div></div>
+        <div><h3>People displaced inside their country</h3><p class="subp" style="margin:4px 0 12px">IDPs, where age and sex data exist (55% of IDPs reported by UNHCR). Scale 0–100%.</p>
+          <div class="cb">
+            <div class="cbr ref" data-tip="Women and girls as a share of internally displaced people (IDPs), end-2025: 53% (based on age and sex data for 14 countries, 55% of IDPs reported by UNHCR)" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"><span>Women and girls</span><span class="t"><i style="width:53%"></i></span><b>53%</b></div>
+            <div class="cbr ref" data-tip="Children as a share of internally displaced people (IDPs), end-2025: 42% (based on age and sex data for 14 countries, 55% of IDPs reported by UNHCR)" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"><span>Children</span><span class="t"><i style="width:42%"></i></span><b>42%</b></div>
+          </div></div>
+        <div class="born" data-tip="Children born as refugees, 2018–2025: more than 2.4 million, some 305,000 a year (UNHCR modelled estimate)" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"><b>2.4M+</b><span>children were born as refugees between 2018 and 2025, some 305,000 a year (UNHCR estimate).</span></div>
+      </div>
+    </div>
+    <p class="note">Women and girls make up <span class="u" data-tip="Women and girls as a share of refugees, end-2025: 50%" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)">50% of refugees</span>. Shares are UNHCR estimates: age and sex data covered 80% of refugees, and the rest was modelled. For health and protection planners, this means displacement services are largely services for children and women. Related: <a href="/devdataweekly/issues/2026-11-18-child-malnutrition/">child malnutrition (#04)</a>.</p>
+  </div>
+</section>
+
+<section class="tight gut">
+  <div class="wrap panel reveal">
+    <div class="ph"><div><span class="eyebrow">Global forced displacement</span><h2>Who the 117.8 million forcibly displaced people are</h2><p>Forcibly displaced people at the end of 2025, by group. Circle areas are to scale. Most never crossed a border.</p></div><span class="chip">End-2025</span></div>
+    <div class="circ" data-anim role="group" aria-label="Proportional circles, end-2025: 68.7 million internally displaced, 28.5 million refugees under UNHCR's mandate, almost 9 million asylum-seekers, 7.2 million other people in need of international protection, almost 6 million Palestine refugees under UNRWA's mandate."><figure class="cc c-idp"><div class="cw"><span class="cd" style="--k:1.0000" data-tip="Internally displaced people (forced to flee within their own country, conflict and violence), end-2025: 68.7 million (IDMC estimate), 58% of all forcibly displaced (calculated: 68.7 ÷ 117.8)" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026), citing IDMC"></span></div><figcaption><b>68.7M</b>Internally displaced</figcaption></figure><figure class="cc c-ref"><div class="cw"><span class="cd" style="--k:0.6441" data-tip="Refugees under UNHCR&#x27;s mandate, incl. people in a refugee-like situation, end-2025: 28.5 million" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"></span></div><figcaption><b>28.5M</b>Refugees (UNHCR)</figcaption></figure><figure class="cc c-asy"><div class="cw"><span class="cd" style="--k:0.3619" data-tip="Asylum-seekers awaiting a decision on their claim, end-2025: almost 9 million (up 645,300 in 2025)" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"></span></div><figcaption><b>almost 9M</b>Asylum-seekers</figcaption></figure><figure class="cc c-oip"><div class="cw"><span class="cd" style="--k:0.3237" data-tip="Other people in need of international protection, end-2025: 7.2 million" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"></span></div><figcaption><b>7.2M</b>Other in need of protection</figcaption></figure><figure class="cc c-pal"><div class="cw"><span class="cd" style="--k:0.2955" data-tip="Palestine refugees under UNRWA&#x27;s mandate, end-2025: almost 6 million" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"></span></div><figcaption><b>almost 6M</b>Palestine refugees (UNRWA)</figcaption></figure></div>
+    <div class="strip">
+      <div data-tip="Forcibly displaced people worldwide, end-2025: 117.8 million, 5.4 million (4%) fewer than at end-2024; the first fall in a decade" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"><b>117.8M</b><span>forcibly displaced, down 5.4 million in 2025</span></div>
+      <div data-tip="Internally displaced people as a share of all forcibly displaced, end-2025: 58%" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"><b>58%</b><span>are displaced inside their own country</span></div>
+      <div data-tip="People forcibly displaced, end-2025: one in 70 people globally" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"><b>1 in 70</b><span>people in the world were forcibly displaced</span></div>
+    </div>
+    <p class="note">The groups add up to slightly more than 117.8 million because of rounding and because about 1.4 million Palestine refugees displaced inside Gaza are counted only once in the total (UNHCR). IDP figures are from the Internal Displacement Monitoring Centre (IDMC); UNHCR's own count of conflict-affected IDPs is 64.2 million.</p>
+  </div>
+</section>
+
+<section class="tight gut">
+  <div class="wrap panel reveal">
+    <div class="ph"><div><span class="eyebrow">Countries compared</span><h2>Refugee statistics by country: who hosts, who fled, who went home</h2><p>Use the buttons to switch between four country rankings from UNHCR's Global Trends 2025. Bars to scale within each view.</p></div><span class="chip">Filter</span></div>
+    <div class="tools" role="group" aria-label="Choose a ranking">
+      <button type="button" class="fpill on" data-r="host" aria-pressed="true">Hosting refugees</button>
+      <button type="button" class="fpill" data-r="new" aria-pressed="false">Fled abroad in 2025</button>
+      <button type="button" class="fpill" data-r="ret" aria-pressed="false">Returned in 2025</button>
+      <button type="button" class="fpill" data-r="idp" aria-pressed="false">Internally displaced</button>
+    </div>
+    <p class="fstat" id="rstat" role="status"></p>
+    <ol class="rk" id="rk" aria-label="Country ranking"></ol>
+    <p class="note" id="rnote"></p>
+  </div>
+</section>
+
+<section class="tight gut">
+  <div class="wrap split">
+    <div class="panel reveal">
+      <span class="eyebrow">Who hosts refugees</span>
+      <h3 class="h3s">Poorer countries host most refugees</h3>
+      <p class="subp">Refugees and other people in need of international protection by income group of the host country, end-2025 (excludes Palestine refugees under UNRWA's mandate).</p>
+      <div class="ib" role="group" aria-label="Stacked bar: 68% hosted in low- and middle-income countries, 29% in high-income countries, 3% in countries without an income classification.">
+        <div class="lmic" style="width:68%" data-tip="Share of refugees hosted in low- and middle-income countries, end-2025: 68%" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)">68%</div>
+        <div class="hic" style="width:29%" data-tip="Share of refugees hosted in high-income countries, end-2025: 29%" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)">29%</div>
+        <div class="unc" style="width:3%" data-tip="Share of refugees hosted in countries without an income-group classification in 2025 (e.g. Ethiopia, Venezuela): 3%" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"></div>
+      </div>
+      <div class="key" style="margin-top:8px"><span><i style="background:var(--issue)"></i>Low and middle income</span><span><i style="background:rgba(var(--issue-rgb),.3)"></i>High income</span><span><i style="background:rgba(var(--w),.14)"></i>Not classified</span></div>
+      <div class="gb">
+        <p class="subp" style="margin:0">The 44 Least Developed Countries: their share of the world economy vs their share of refugees. Scale 0–30%.</p>
+        <div class="gbr mut"><div class="l"><span>Share of global GDP</span><b>1.4%</b></div><div class="t"><i style="width:4.667%" data-tip="Least Developed Countries&#x27; share of global gross domestic product: 1.4%" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"></i></div></div>
+        <div class="gbr"><div class="l"><span>Share of refugees hosted</span><b>26%</b></div><div class="t"><i style="width:86.667%" data-tip="Share of the world&#x27;s refugees hosted by the 44 Least Developed Countries, end-2025: nearly 26% (9.4 million people, 12% more than at end-2024)" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"></i></div></div>
+        <div class="axis" aria-hidden="true"><span>0%</span><span>10%</span><span>20%</span><span>30%</span></div>
+      </div>
+      <p class="note">Most refugees stay close to home: <span class="u" data-tip="Share of refugees and others in need of international protection living in countries neighbouring their country of origin, end-2025: 65%" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)">65%</span> live in a neighbouring country.</p>
+    </div>
+    <div class="panel reveal d1">
+      <span class="eyebrow">Resettlement</span>
+      <h3 class="h3s">Refugee resettlement in 2025: 3 in 100 places needed</h3>
+      <p class="subp">Refugees UNHCR identified as needing resettlement to a third country in 2025, and refugees who actually arrived through resettlement or sponsorship pathways. Bars to scale.</p>
+      <span class="bigq" data-tip="Resettlement and sponsorship arrivals as a share of resettlement needs, 2025: 3% (81,800 of 2.9 million)" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)">3%</span>
+      <div class="gb" style="margin-top:8px">
+        <div class="gbr mut"><div class="l"><span>Needed resettlement</span><b>2.9 million</b></div><div class="t"><i style="width:100%" data-tip="Refugees in need of resettlement, 2025 (UNHCR estimate): 2.9 million" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"></i></div></div>
+        <div class="gbr"><div class="l"><span>Arrived (resettlement or sponsorship)</span><b>81,800</b></div><div class="t"><i style="width:2.821%" data-tip="Refugees who arrived through resettlement or sponsorship pathways, 2025: 81,800 (down 57% from 188,800 in 2024)" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"></i></div></div>
+      </div>
+      <p class="note">Arrivals fell by more than half from 2024, mainly because there were fewer arrivals in major resettlement countries, especially the United States. The top three receiving countries in 2025 were <span class="u" data-tip="Refugees arriving through resettlement or sponsorship pathways in Canada, 2025: 38,800 (−21% from 2024)" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)">Canada</span>, <span class="u" data-tip="Refugees arriving through resettlement or sponsorship pathways in Australia, 2025: 18,800 (+9% from 2024)" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)">Australia</span> and <span class="u" data-tip="Refugees arriving through resettlement or sponsorship pathways in the United States of America, 2025: 11,500 (−89% from 2024)" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)">the United States</span>.</p>
+    </div>
+  </div>
+</section>
+
+<section class="tight gut">
+  <div class="wrap">
+    <div class="ph reveal"><div><span class="eyebrow">What changed</span><h2>Four shifts in displacement and migration</h2><p>Each panel has its own scale, starting at zero, so the slope shows the size of the change within that panel. Hover or tap a point for the exact value.</p></div></div>
+    <div class="sms"><div class="panel sm reveal"><span class="eyebrow">Forcibly displaced</span><b class="smd" data-tip="Change in forcibly displaced people, end-2024 to end-2025: −5.4 million (−4%)" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)">−4%</b><svg viewBox="0 0 220 150" class="slope" role="group" aria-label="Forcibly displaced: 123.2M in end-2024, 117.8M in end-2025. Scale starts at zero."><line x1="58" x2="162" y1="124" y2="124" class="base"/><line x1="58" x2="58" y1="20" y2="124" class="tick"/><line x1="162" x2="162" y1="20" y2="124" class="tick"/><line x1="58" x2="162" y1="36.50" y2="40.34" class="sl"/><circle cx="58" cy="36.50" r="7" class="p0" data-tip="Forcibly displaced people, end-2024: 123.2 million (calculated: 117.8 million + 5.4 million)" data-src="Calculated from UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"/><circle cx="162" cy="40.34" r="7" class="p1" data-tip="Forcibly displaced people, end-2025: 117.8 million (−5.4 million, −4%; first fall in a decade)" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"/><text x="46" y="41.50" text-anchor="end" class="v0">123.2M</text><text x="174" y="45.34" class="v1">117.8M</text><text x="58" y="144" text-anchor="middle" class="yr">end-2024</text><text x="162" y="144" text-anchor="middle" class="yr">end-2025</text></svg></div><div class="panel sm reveal"><span class="eyebrow">Refugee returns</span><b class="smd" data-tip="Refugee returns, 2025 vs 2024: three times higher (+2.7 million)" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)">×3</b><svg viewBox="0 0 220 150" class="slope" role="group" aria-label="Refugee returns: 1.7M in 2024, 4.4M in 2025. Scale starts at zero."><line x1="58" x2="162" y1="124" y2="124" class="base"/><line x1="58" x2="58" y1="20" y2="124" class="tick"/><line x1="162" x2="162" y1="20" y2="124" class="tick"/><line x1="58" x2="162" y1="90.19" y2="36.50" class="sl"/><circle cx="58" cy="90.19" r="7" class="p0" data-tip="Refugees who returned to their country of origin, 2024: 1.7 million (calculated: 4.4 million − 2.7 million)" data-src="Calculated from UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"/><circle cx="162" cy="36.50" r="7" class="p1" data-tip="Refugees who returned to their country of origin, 2025: nearly 4.4 million (+2.7 million, three times the 2024 level). Over 90% went to Afghanistan, Syria and Sudan" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"/><text x="46" y="95.19" text-anchor="end" class="v0">1.7M</text><text x="174" y="41.50" class="v1">4.4M</text><text x="58" y="144" text-anchor="middle" class="yr">2024</text><text x="162" y="144" text-anchor="middle" class="yr">2025</text></svg></div><div class="panel sm reveal"><span class="eyebrow">Resettlement arrivals</span><b class="smd" data-tip="Change in resettlement and sponsorship arrivals, 2024 to 2025: −107,000 (−57%)" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)">−57%</b><svg viewBox="0 0 220 150" class="slope" role="group" aria-label="Resettlement arrivals: 188,800 in 2024, 81,800 in 2025. Scale starts at zero."><line x1="58" x2="162" y1="124" y2="124" class="base"/><line x1="58" x2="58" y1="20" y2="124" class="tick"/><line x1="162" x2="162" y1="20" y2="124" class="tick"/><line x1="58" x2="162" y1="36.50" y2="86.09" class="sl"/><circle cx="58" cy="36.50" r="7" class="p0" data-tip="Refugees arriving through resettlement or sponsorship pathways, 2024: 188,800" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"/><circle cx="162" cy="86.09" r="7" class="p1" data-tip="Refugees arriving through resettlement or sponsorship pathways, 2025: 81,800 (−107,000, −57%)" data-src="UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)"/><text x="46" y="41.50" text-anchor="end" class="v0">188,800</text><text x="174" y="91.09" class="v1">81,800</text><text x="58" y="144" text-anchor="middle" class="yr">2024</text><text x="162" y="144" text-anchor="middle" class="yr">2025</text></svg></div><div class="panel sm reveal"><span class="eyebrow">International migrants</span><b class="smd" data-tip="International migrants, 1990 to 2024: nearly doubled (154 million to 304 million)" data-src="UN DESA Population Division, International Migrant Stock 2024: Key facts and figures">×2</b><svg viewBox="0 0 220 150" class="slope" role="group" aria-label="International migrants: 154M in 1990, 304M in 2024. Scale starts at zero."><line x1="58" x2="162" y1="124" y2="124" class="base"/><line x1="58" x2="58" y1="20" y2="124" class="tick"/><line x1="162" x2="162" y1="20" y2="124" class="tick"/><line x1="58" x2="162" y1="79.67" y2="36.50" class="sl"/><circle cx="58" cy="79.67" r="7" class="p0" data-tip="International migrants worldwide, 1990: an estimated 154 million (2.9% of the world population)" data-src="UN DESA Population Division, International Migrant Stock 2024: Key facts and figures"/><circle cx="162" cy="36.50" r="7" class="p1" data-tip="International migrants worldwide, 2024: 304 million (3.7% of the world population)" data-src="UN DESA Population Division, International Migrant Stock 2024: Key facts and figures"/><text x="46" y="84.67" text-anchor="end" class="v0">154M</text><text x="174" y="41.50" class="v1">304M</text><text x="58" y="144" text-anchor="middle" class="yr">1990</text><text x="162" y="144" text-anchor="middle" class="yr">2024</text></svg></div></div>
+    <p class="note reveal">Refugee returns in 2024 and forcibly displaced people at end-2024 are calculated from the changes UNHCR reports (tooltips show the formula). Migrant numbers are UN DESA estimates of everyone living outside their country of birth, including refugees.</p>
+  </div>
+</section>
+
+<section class="tight gut">
+  <div class="wrap panel reveal story">
+    <span class="eyebrow">Migrant deaths 2025</span>
+    <h2 style="margin-top:8px;font-size:clamp(26px,3.4vw,40px)">At least 7,904 people died or went missing on migration routes in 2025</h2>
+    <p class="subp" style="margin-top:8px">Deaths and disappearances recorded by IOM's Missing Migrants Project. IOM calls this a minimum: many deaths are never recorded, and aid cuts in 2025 left some suspected cases unverified.</p>
+    <span class="big" data-tip="Deaths and disappearances on migration routes worldwide, 2025: 7,904 (down from about 9,200 in 2024, the highest on record)" data-src="IOM Missing Migrants Project annual report 2025 (21 Apr 2026), as reported by Al Jazeera, Euronews and Dawn">7,904</span>
+    <div class="nest" data-anim role="group" aria-label="Nested bars: 7,904 deaths and disappearances worldwide in 2025; some 3,400 on sea routes to Europe, of which 1,330 on the central Mediterranean; nearly 900 in the Bay of Bengal and Andaman Sea.">
+      <div class="nr"><div class="l"><span>Worldwide</span><b>7,904</b></div><div class="t"><i style="width:100%" data-tip="Deaths and disappearances on migration routes worldwide, 2025: 7,904" data-src="IOM Missing Migrants Project annual report 2025 (21 Apr 2026), as reported by Al Jazeera, Euronews and Dawn"></i></div></div>
+      <div class="nr n2"><div class="l"><span>Sea routes to Europe (43%)</span><b>~3,400</b></div><div class="t"><i style="width:43.016%" data-tip="Deaths and disappearances on sea routes to Europe, 2025: some 3,400, 43% of the global total (calculated: 3,400 ÷ 7,904)" data-src="IOM Missing Migrants Project annual report 2025 (21 Apr 2026), as reported by Euronews and EMN Belgium"></i></div></div>
+      <div class="nr n3"><div class="l"><span>of which central Mediterranean</span><b>1,330</b></div><div class="t"><i style="width:16.827%" data-tip="Deaths and disappearances on the central Mediterranean route, 2025: 1,330" data-src="IOM Missing Migrants Project annual report 2025 (21 Apr 2026), as reported by Euronews and EMN Belgium"></i></div></div>
+      <div class="nr n4"><div class="l"><span>Bay of Bengal and Andaman Sea</span><b>~900</b></div><div class="t"><i style="width:11.387%" data-tip="Deaths and disappearances in the Bay of Bengal and Andaman Sea, 2025: nearly 900, the deadliest year on record for this route, used almost exclusively by Rohingya refugees" data-src="IOM Missing Migrants Project annual report 2025 (21 Apr 2026), as reported by Euronews and EMN Belgium"></i></div></div>
+    </div>
+    <div class="duo">
+      <div data-tip="Deaths and disappearances on migration routes recorded since 2014: more than 80,000" data-src="IOM Missing Migrants Project annual report 2025 (21 Apr 2026), as reported by Al Jazeera, Euronews and Dawn"><b>80,000+</b><span>deaths and disappearances recorded since 2014</span></div>
+      <div data-tip="Family members estimated to be directly affected by deaths and disappearances on migration routes: about 340,000" data-src="IOM Missing Migrants Project annual report 2025 (21 Apr 2026), as reported by Al Jazeera, Euronews and Dawn"><b>~340,000</b><span>family members directly affected (IOM estimate)</span></div>
+    </div>
+    <hr>
+    <span class="eyebrow">International migrants</span>
+    <h3 class="h3s">304 million people live outside their country of birth</h3>
+    <div class="duo">
+      <div data-tip="International migrants as a share of the world population, 2024: 3.7% (2.9% in 1990)" data-src="UN DESA Population Division, International Migrant Stock 2024: Key facts and figures"><b>3.7%</b><span>of the world's people are international migrants (2024)</span></div>
+      <div data-tip="Women and girls as a share of all international migrants, 2024: 48%" data-src="UN DESA Population Division, International Migrant Stock 2024: Key facts and figures"><b>48%</b><span>of international migrants are women and girls</span></div>
+    </div>
+    <p class="note">Refugees, asylum-seekers and other people forced across borders made up <span class="u" data-tip="People forcibly displaced across international borders (refugees, asylum-seekers, other people in need of international protection), mid-2024: 51.7 million, one in six international migrants" data-src="UN DESA Population Division, International Migrant Stock 2024: Key facts and figures">one in six international migrants (51.7 million) in mid-2024</span>, the highest share since the 1950s, UN DESA reports. Most migrants move for work, family or study.</p>
+  </div>
+</section>
+
+<section class="tight gut"><div class="wrap"><div class="panel reuse reveal"><div><span class="eyebrow">Take it with you</span><h3>Download, cite, reuse</h3><p>A one-page brief with the key takeaways, main charts and sources: ready to print, attach or share in a meeting. Every chart also has its own image download (↓ icon).</p><div class="reuse-btns"><a class="btn btn-primary" href="brief.pdf" download="DevDataWeekly-08-brief.pdf">⬇ One-page brief (PDF)</a><button type="button" class="btn btn-ghost" data-copy="cite-08">Copy citation</button></div><p class="data-link">For analysts: <a href="data.xlsx" download="devdataweekly-08-2026-12-16-forced-displacement-refugees.xlsx">full dataset (Excel)</a> · <a href="data.csv" download="devdataweekly-08-2026-12-16-forced-displacement-refugees.csv">CSV</a></p></div><div class="cite"><span class="lab">How to cite</span><p id="cite-08">Azim, N. (2026). 117.8 million people were forcibly displaced at the end of 2025. 39% of refugees are children. Dev Data Weekly #08, 16 Dec 2026. https://nafiulazim.com/devdataweekly/issues/2026-12-16-forced-displacement-refugees/</p></div></div></div></section>
+<section data-subscribe></section>
+<section class="tight gut" data-related="/devdataweekly/issues/2026-12-16-forced-displacement-refugees/"></section>
+
+<section class="tight gut">
+  <div class="wrap panel share-band reveal">
+    <div><h3>Found this useful? Share it.</h3><p>Send it to a colleague or post it on your feed.</p></div>
+    <div class="share" data-share>
+        <span class="share-l">Share</span>
+        <a data-net="linkedin" href="#" aria-label="Share on LinkedIn"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M4.98 3.5A2.5 2.5 0 1 1 5 8.5a2.5 2.5 0 0 1-.02-5zM3 9.75h4v11H3zm7 0h3.8v1.6h.05c.53-1 1.83-2.05 3.77-2.05 4.03 0 4.78 2.6 4.78 6v5.45h-4v-4.83c0-1.15-.02-2.63-1.6-2.63-1.6 0-1.85 1.25-1.85 2.55v4.91h-4z"/></svg></a>
+        <a data-net="x" href="#" aria-label="Share on X"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M17.75 3h3.07l-6.7 7.66L22 21h-6.17l-4.83-6.32L5.47 21H2.4l7.17-8.2L2 3h6.33l4.37 5.78zm-1.08 16.17h1.7L7.41 4.74H5.59z"/></svg></a>
+        <a data-net="facebook" href="#" aria-label="Share on Facebook"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M13.5 21v-7.5h2.55l.38-3H13.5V8.6c0-.86.24-1.45 1.48-1.45h1.57V4.47A21 21 0 0 0 14.27 4.35c-2.27 0-3.82 1.38-3.82 3.92v2.23H7.9v3h2.55V21z"/></svg></a>
+        <a data-net="whatsapp" href="#" aria-label="Share on WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.05-1.33A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .78.8-2.92-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.15c-.25-.12-1.46-.72-1.69-.8-.23-.08-.39-.12-.55.12-.17.25-.64.8-.78.97-.14.16-.29.18-.53.06-.25-.12-1.05-.39-2-1.23-.73-.66-1.23-1.47-1.38-1.72-.14-.25-.01-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.43-.06-.13-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.65.31c-.23.25-.86.84-.86 2.04s.88 2.37 1 2.53c.13.17 1.73 2.64 4.2 3.7.58.26 1.04.41 1.4.52.59.19 1.13.16 1.55.1.47-.07 1.46-.6 1.66-1.18.21-.58.21-1.07.15-1.18-.06-.1-.22-.17-.47-.29z"/></svg></a>
+        <a data-net="telegram" href="#" aria-label="Share on Telegram"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.5 4.1 2.9 11.3c-1.27.5-1.26 1.22-.23 1.53l4.77 1.49 1.84 5.6c.22.62.11.86.76.86.5 0 .72-.23 1-.5l2.3-2.24 4.79 3.54c.88.49 1.52.24 1.74-.82l3.14-14.8c.32-1.3-.5-1.88-1.5-1.86zM8.6 14.1l9.5-6c.47-.29.9-.13.55.18l-7.97 7.2-.3 3.3z"/></svg></a>
+        <a data-net="email" href="#" aria-label="Share by email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+        <button type="button" data-net="copy" aria-label="Copy link"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-1 1"/><path d="M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l1-1"/></svg></button>
+        <button type="button" data-net="native" aria-label="More sharing options"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v13M7 8l5-5 5 5"/><path d="M5 13v6a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2v-6"/></svg></button>
+      </div>
+  </div>
+</section>
+
+<section class="tight gut">
+  <div class="wrap grid2">
+    <div class="panel sources reveal">
+      <h3 style="margin-bottom:14px">Sources</h3>
+      <ol>
+        <li><a href="https://www.unhcr.org/sites/default/files/2026-06/global-trends-report-2025.pdf" target="_blank" rel="noopener">UNHCR – Global Trends: Forced Displacement in 2025</a> (June 2026), incl. Trends at a Glance; internally displaced figures from the <a href="https://www.internal-displacement.org/" target="_blank" rel="noopener">Internal Displacement Monitoring Centre (IDMC)</a></li>
+        <li><a href="https://www.un.org/development/desa/pd/content/international-migrant-stock" target="_blank" rel="noopener">UN DESA Population Division – International Migrant Stock 2024: Key facts and figures</a></li>
+        <li><a href="https://reliefweb.int/report/world/missing-migrants-and-their-families-left-behind-iom-missing-migrants-project-i-annual-global-report-2025-21-april-2026" target="_blank" rel="noopener">IOM Missing Migrants Project – Missing Migrants and their Families Left Behind: Annual Global Report 2025</a> (21 Apr 2026)</li>
+        <li>Cross-checks for IOM figures: <a href="https://www.euronews.com/2026/04/21/almost-8000-people-died-or-disappeared-on-migration-routes-in-2025-iom-says" target="_blank" rel="noopener">Euronews</a> · <a href="https://emnbelgium.be/news/iom-reports-nearly-8000-migrant-deaths-or-disappearances-worldwide-2025" target="_blank" rel="noopener">European Migration Network Belgium</a> · <a href="https://www.aljazeera.com/news/2026/4/21/nearly-8000-people-died-or-disappeared-on-migration-routes-in-2025-iom" target="_blank" rel="noopener">Al Jazeera</a> · <a href="https://www.dawn.com/news/1993788" target="_blank" rel="noopener">Dawn (AFP)</a> (April 2026)</li>
+      </ol>
+      <p class="note">UNHCR figures are end-2025 and provisional; UNHCR rounds them to the nearest hundred or thousand. "Refugees" in the age and sex chart covers refugees, people in a refugee-like situation and other people in need of international protection under UNHCR's mandate. Words such as "almost", "nearly" and "some" are the sources' own. UNHCR's mid-2026 update is left out because its web pages give figures that do not fully match. Calculated values say so in their tooltips.</p>
+    </div>
+    <div class="panel reveal d1" style="display:grid;gap:14px;align-content:start">
+      <h3>Was this useful?</h3>
+      <p style="margin:0;color:var(--muted)">I'd love to hear what you think, or which topic you'd like to see next.</p>
+      <div style="display:flex;flex-wrap:wrap;gap:10px"><a class="btn btn-primary" href="/#reviews">Leave a review <span class="arr">→</span></a><a class="btn btn-ghost" href="https://www.linkedin.com/in/nafiulazimsiam/" target="_blank" rel="noopener">Discuss on LinkedIn ↗</a></div>
+    </div>
+  </div>
+</section>
+
+<section class="gut" style="padding-block:0 36px">
+  <div class="wrap"><p class="fine" style="max-width:none;text-align:center">Dev Data Weekly is a personal passion project by Nafiul Azim. Views are my own and do not represent any employer or organisation. All data is from the public sources listed above.</p></div>
+</section>
+
+<footer class="site gut">
+  <div class="wrap">
+    <span>© <span data-year>2026</span> Nafiul Azim · A personal passion project. Views are my own.</span>
+    <span><a href="/dashboards/">All dashboards</a> · <a href="https://www.linkedin.com/in/nafiulazimsiam/" target="_blank" rel="noopener">LinkedIn</a></span>
+  </div>
+</footer>
+<script src="/assets/site.js?v=23"></script>
+<script src="/assets/dashboards.js?v=29"></script>
+<script>
+/* Country rankings: UNHCR, Global Trends: Forced Displacement in 2025 (June 2026) */
+(() => {
+  const R = {"host": {"label": "Hosting refugees", "unit": "refugees and others in need of protection hosted, end-2025", "src": "UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)", "rows": [{"s": "Colombia", "f": "Colombia", "v": 2800000.0, "t": "2.8 million", "n": ""}, {"s": "Germany", "f": "Germany", "v": 2700000.0, "t": "2.7 million", "n": ""}, {"s": "Türkiye", "f": "Türkiye", "v": 2400000.0, "t": "2.4 million", "n": ""}, {"s": "Uganda", "f": "Uganda", "v": 1900000.0, "t": "1.9 million", "n": ""}, {"s": "Iran", "f": "Islamic Republic of Iran", "v": 1700000.0, "t": "1.7 million", "n": ""}, {"s": "Chad", "f": "Chad", "v": 1500000.0, "t": "1.5 million", "n": ""}, {"s": "Pakistan", "f": "Pakistan", "v": 1300000.0, "t": "1.3 million", "n": ""}], "tipf": "{f}: {t} refugees and other people in need of international protection hosted, end-2025"}, "new": {"label": "Fled abroad in 2025", "unit": "people forced to flee to other countries in 2025, by country of origin", "src": "UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)", "rows": [{"s": "Sudan", "f": "Sudan", "v": 952700, "t": "952,700", "n": ""}, {"s": "Ukraine", "f": "Ukraine", "v": 788100, "t": "788,100", "n": " (includes temporary protection grants, which may include re-registrations)"}, {"s": "Venezuela", "f": "Venezuela", "v": 455300, "t": "455,300", "n": ""}, {"s": "South Sudan", "f": "South Sudan", "v": 232800, "t": "232,800", "n": ""}, {"s": "Burkina Faso", "f": "Burkina Faso", "v": 221300, "t": "221,300", "n": ""}, {"s": "Afghanistan", "f": "Afghanistan", "v": 191400, "t": "191,400", "n": ""}, {"s": "Mali", "f": "Mali", "v": 177200, "t": "177,200", "n": ""}, {"s": "Myanmar", "f": "Myanmar", "v": 165400, "t": "165,400", "n": ""}], "tipf": "{f}: {t} people forced to flee and seek safety in other countries in 2025"}, "ret": {"label": "Returned in 2025", "unit": "refugee and IDP returns in 2025, by country of origin", "src": "UNHCR, Global Trends: Forced Displacement in 2025 (June 2026)", "rows": [{"s": "DR Congo", "f": "Democratic Republic of the Congo", "v": 3600000.0, "t": "3.6 million", "n": ""}, {"s": "Sudan", "f": "Sudan", "v": 3600000.0, "t": "3.6 million", "n": " (may include pendular movements and forced returns, per UNHCR)"}, {"s": "Syria", "f": "Syria", "v": 3300000.0, "t": "3.3 million", "n": ""}, {"s": "Afghanistan", "f": "Afghanistan", "v": 2000000.0, "t": "2 million", "n": ""}, {"s": "Ukraine", "f": "Ukraine", "v": 718300, "t": "718,300", "n": ""}, {"s": "Myanmar", "f": "Myanmar", "v": 415200, "t": "415,200", "n": ""}], "tipf": "{f}: {t} refugee and IDP returns in 2025 (returns of refugees to, and IDPs within, the country). The six countries shown: 92% of the just over 14.7 million returns (4.4 million refugees, 10.3 million IDPs)"}, "idp": {"label": "Internally displaced", "unit": "people internally displaced by conflict and violence, end-2025 (IDMC)", "src": "UNHCR, Global Trends: Forced Displacement in 2025 (June 2026), citing IDMC", "rows": [{"s": "Sudan", "f": "Sudan", "v": 9100000.0, "t": "9.1 million", "n": ""}, {"s": "Colombia", "f": "Colombia", "v": 7200000.0, "t": "7.2 million", "n": ""}, {"s": "Syria", "f": "Syria", "v": 6000000.0, "t": "6.0 million", "n": ""}, {"s": "Yemen", "f": "Yemen", "v": 4800000.0, "t": "4.8 million", "n": ""}, {"s": "Afghanistan", "f": "Afghanistan", "v": 4400000.0, "t": "4.4 million", "n": ""}], "tipf": "{f}: {t} internally displaced people (conflict and violence), end-2025. The five countries shown: 46% of the 68.7 million IDPs"}};
+  const NOTE = {
+    host: "Refugees and other people in need of international protection. The seven largest host countries, as listed by UNHCR.",
+    new: "The eight countries UNHCR lists, which together account for nearly six in ten of the almost 5.4 million people who fled abroad in 2025. Ukraine's figure includes temporary protection grants, which may include re-registrations.",
+    ret: "Returns of refugees to, and IDPs within, each country. These six countries account for 92% of the just over 14.7 million returns in 2025. Many returns took place in adverse conditions.",
+    idp: "People displaced by conflict and violence inside their own country (IDMC). These five countries hold 46% of the world's 68.7 million IDPs."
+  };
+  const list = document.getElementById("rk"), stat = document.getElementById("rstat"), note = document.getElementById("rnote");
+  if (!list) return;
+  const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+  let cur = "host";
+  function draw() {
+    const r = R[cur], mx = Math.max(...r.rows.map((d) => d.v));
+    list.innerHTML = r.rows.map((d, i) => {
+      const t = r.tipf.replace("{f}", d.f).replace("{t}", d.t) + d.n;
+      return `<li data-tip="${esc(t)}" data-src="${esc(r.src)}"><span class="n"><small>${i + 1}</small>${esc(d.s)}</span><span class="t"><i data-w="${(d.v / mx * 100).toFixed(3)}"></i></span><b>${esc(d.t)}</b></li>`;
+    }).join("");
+    requestAnimationFrame(() => requestAnimationFrame(() => list.querySelectorAll("i[data-w]").forEach((i) => { i.style.width = i.dataset.w + "%"; })));
+    stat.textContent = `Showing: ${r.unit}, top ${r.rows.length} countries.`;
+    note.textContent = NOTE[cur];
+  }
+  document.querySelectorAll("[data-r]").forEach((b) => b.addEventListener("click", () => {
+    document.querySelectorAll("[data-r]").forEach((o) => { o.classList.toggle("on", o === b); o.setAttribute("aria-pressed", o === b); });
+    cur = b.dataset.r; draw();
+  }));
+  draw();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script defer src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "a7acc8f8b42e497d93aefe9a032dd3d8"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>
