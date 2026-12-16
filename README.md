@@ -154,3 +154,4 @@ The featured (first, full-width) card style applies only when no theme filter is
 - All "Dashboards" nav links point to /dashboards/.
 - Search: a search icon in every page's menu opens /dashboards/#search (cursor in the box). The homepage has a search box above the topic filters. Links like /dashboards/?q=HIV open with results. New pages must include the search-btn link before the theme button.
 - Theme (Dec 2026): the light/dark button is removed. Every page is fixed to the current look (dark top and footer, light content), whatever the visitor's device setting. Pages set data-theme="light" in the head; do not add the theme button back.
+- One-page brief (tools/build_assets.py): header "Dev Data Weekly", two charts side by side, sources split into "Data" (primary) and "Also cited (news)", and a QR code to the dashboard. Add any new news outlet's domain to NEWS in the script.
