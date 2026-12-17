@@ -61,6 +61,7 @@ Settings live at the top of `assets/site.js` (`REVIEWS_CONFIG`).
 |---|---|---|---|---|---|
 | #06 HIV funding gap (3 Dec 2026) | HIV resources vs 2030 need, $4.3B gap | columns + dashed need line + hatched coral gap | headline top → punchline → chart → teaser card → footer | bars grow → line draws → gap grows → pulse → card slides up | dark navy #131c2c with soft glows |
 | #07 Humanitarian appeal 2027 (10 Dec 2026) | 35% of people targeted in 2026 not reached (50.4M) | two stacked columns (reached + hatched coral gap) with dashed target caps | same as #06 (headline top → punchline → chart → teaser card → footer) | same as #06 | dark navy #131c2c with soft glows |
+| #08 Forced displacement (17 Dec 2026) | 39% of refugees are children vs 29% of the world population | 10×10 unit/dot grid (100 dots) with white comparison rings | giant number top-left → hook line → dot grid left + stacked side stats right → pill bottom-right → footer | dots light up one by one → side stat fades in → rings draw over 29 dots → second stat fades in → pill pops in | dark navy #131c2c with soft amber/teal glows |
 
 ## Homepage rules for each new issue
 - The hero "Latest" bento tile and the issue's card thumbnail must show a small version of THAT issue's main chart (its own chart type) in its own accent colour, as inline SVG with an `acc-<colour>` class defining `--a`/`--a-rgb` for light and dark. Never reuse another issue's preview visual (e.g. don't reuse the dot grid).
