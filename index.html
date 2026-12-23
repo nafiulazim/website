@@ -115,6 +115,10 @@
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .acc-magenta{--a:#ff7ac6;--a-rgb:255,122,198}}
 :root[data-theme="dark"] .acc-magenta{--a:#ff7ac6;--a-rgb:255,122,198}
 .hero .acc-magenta{--a:#ff7ac6;--a-rgb:255,122,198}
+.acc-teal{--a:#0a8f88;--a-rgb:10,143,136}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .acc-teal{--a:#45d6cd;--a-rgb:69,214,205}}
+:root[data-theme="dark"] .acc-teal{--a:#45d6cd;--a-rgb:69,214,205}
+.hero .acc-teal{--a:#45d6cd;--a-rgb:69,214,205}
 #ring.in .fg{stroke-dashoffset:81.43}
 .b-main .b-title em{color:var(--a,var(--coral))}
 .b-main .b-cat{border-color:rgba(var(--a-rgb,0,0,0),.4);color:var(--a,var(--muted))}
@@ -247,7 +251,7 @@ a.card:hover .thumb i:nth-child(even){transform:scaleY(.94)}
       </div>
       <dl class="hero-meta fade f2">
         <div><dt>Published so far</dt><dd><span class="big" id="meta-count">7</span>dashboards</dd></div>
-        <div><dt>Next</dt><dd><span id="next-topic">2026 in 10 development charts</span> <span class="meta-when" id="meta-when" data-latest="2026-12-16"></span></dd></div>
+        <div><dt>Next</dt><dd><span id="next-topic">SDG scorecard, 4 years to 2030</span> <span class="meta-when" id="meta-when" data-latest="2026-12-30"></span></dd></div>
         <div><dt>Data sources</dt><dd id="meta-src">UN agencies, World Bank, OECD and others</dd></div>
       </dl>
     </div>
@@ -266,6 +270,19 @@ a.card:hover .thumb i:nth-child(even){transform:scaleY(.94)}
     <div class="ftbar" id="topic-filter" role="toolbar" aria-label="Filter by theme"></div><p class="topic-status" id="topic-status" role="status"></p>
     <div class="cards">
       <!-- NEW ISSUES GO FIRST: copy one <a class="panel card"> block -->
+      <a class="panel card acc-teal reveal" data-topics="health gender finance" href="/devdataweekly/issues/2026-12-23-2026-development-data-recap/">
+        <div class="thumb acc-teal" aria-hidden="true"><svg viewBox="0 0 320 150" aria-hidden="true">
+          <text x="92" y="21.5" text-anchor="end">Displaced</text><rect x="100" y="8" width="32.07" height="20" rx="4" fill="var(--a)" fill-opacity="0.42"/><text x="138.07" y="22.5" style="font-size:12px;font-weight:800;fill:var(--fg);font-family:var(--display)">−4%</text>
+          <text x="92" y="48.5" text-anchor="end">Child deaths</text><rect x="100" y="35" width="18.70" height="20" rx="4" fill="var(--a)" fill-opacity="0.42"/><text x="124.70" y="49.5" style="font-size:12px;font-weight:800;fill:var(--fg);font-family:var(--display)">−2.6%</text>
+          <text x="92" y="75.5" text-anchor="end">Poverty</text><rect x="100" y="62" width="17.67" height="20" rx="4" fill="var(--a)" fill-opacity="0.42"/><text x="123.67" y="76.5" style="font-size:12px;font-weight:800;fill:var(--fg);font-family:var(--display)">−2.4%</text>
+          <text x="92" y="102.5" text-anchor="end">Hunger</text><rect x="100" y="89" width="15.54" height="20" rx="4" fill="var(--a)" fill-opacity="0.42"/><text x="121.54" y="103.5" style="font-size:12px;font-weight:800;fill:var(--fg);font-family:var(--display)">about −2%</text>
+          <text x="92" y="132.5" text-anchor="end">Aid</text><rect x="100" y="116" width="150.00" height="26" rx="4" fill="var(--a)" fill-opacity="1"/><text x="256.00" y="133.5" style="font-size:12px;font-weight:800;fill:var(--fg);font-family:var(--display)">−20.5%</text>
+        </svg></div>
+        <div class="meta"><span class="tag live">Live · #09</span><span class="mono" style="color:var(--dim)">23 Dec 2026</span></div><div class="tags"><span class="ttag t-health">✚ Health</span><span class="ttag t-gender">⚥ Gender</span><span class="ttag t-finance">◎ Finance</span></div>
+        <h3>2026 in data: hunger and child deaths fell. Aid fell a record 20.5%.</h3>
+        <p>Year in review: ten charts on maternal health, child survival, climate, hunger, poverty, femicide, malaria and aid.</p>
+        <span class="go">Open dashboard →</span>
+      </a>
       <a class="panel card acc-amber reveal" data-topics="migration humanitarian children" href="/devdataweekly/issues/2026-12-16-forced-displacement-refugees/">
         <div class="thumb acc-amber" aria-hidden="true"><svg viewBox="0 0 320 150" aria-hidden="true">
           <rect x="133.57" y="14" width="8.43" height="34" rx="4" fill="var(--a)" fill-opacity="0.4"/>
@@ -424,17 +441,17 @@ a.card:hover .thumb i:nth-child(even){transform:scaleY(.94)}
         <p>239M people in need, 87M prioritised. Where the money goes, and who pays now.</p>
         <span class="go">Open dashboard →</span>
       </a>
-      <div data-topics="finance humanitarian health" class="panel card soon reveal d1">
+      <div data-topics="finance" class="panel card soon reveal d1">
         <div class="thumb" aria-hidden="true"></div>
-        <div class="meta"><span class="tag">Next · #09</span><span class="mono" style="color:var(--dim)">23 Dec 2026</span></div><div class="tags"><span class="ttag t-finance">◎ Finance</span></div>
-        <h3>2026 in 10 development charts</h3>
-        <p>A year-end recap: the numbers that defined development and humanitarian work in 2026.</p>
-      </div>
-      <div data-topics="finance" class="panel card soon reveal d2">
-        <div class="thumb" aria-hidden="true"></div>
-        <div class="meta"><span class="tag">Soon · #10</span><span class="mono" style="color:var(--dim)">6 Jan 2027</span></div><div class="tags"><span class="ttag t-finance">◎ Finance</span></div>
+        <div class="meta"><span class="tag">Next · #10</span><span class="mono" style="color:var(--dim)">6 Jan 2027</span></div><div class="tags"><span class="ttag t-finance">◎ Finance</span></div>
         <h3>SDG scorecard, 4 years to 2030</h3>
         <p>How far the world is from the Sustainable Development Goals, with four years left.</p>
+      </div>
+      <div data-topics="children" class="panel card soon reveal d2">
+        <div class="thumb" aria-hidden="true"></div>
+        <div class="meta"><span class="tag">Soon · #11</span><span class="mono" style="color:var(--dim)">13 Jan 2027</span></div><div class="tags"><span class="ttag t-children">✎ Children</span></div>
+        <h3>Out-of-school children</h3>
+        <p>Who is missing out on education, ahead of the International Day of Education.</p>
       </div>
     </div>
   </div>
@@ -533,8 +550,8 @@ a.card:hover .thumb i:nth-child(even){transform:scaleY(.94)}
 </footer>
 
 <script src="/assets/site.js?v=23"></script>
-<script src="/assets/site-stats.js?v=5"></script>
-<script src="/assets/dashboards.js?v=29"></script>
+<script src="/assets/site-stats.js?v=6"></script>
+<script src="/assets/dashboards.js?v=30"></script>
 <script>
 /* Drifting data-network background */
 (() => {
