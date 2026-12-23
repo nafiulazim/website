@@ -43,7 +43,7 @@ async def run(slugs):
      return sum(3 if n in c['t'] else 2 for n in tn if n in c['t']+' '+c['tx'])+sum(1 for w in tw if w in hd)
    pick=sorted(info,key=lambda c:(-score(c),c['i']))[:2]
    imgs=''.join(f'<figure><img src="charts/chart-{c["i"]}.png"></figure>' for c in pick)
-   NEWS=('euronews','aljazeera','dawn.com','reuters','apnews','bbc.','theguardian','devex','thenewhumanitarian','cnn.','nytimes','france24','dw.com','afp.')
+   NEWS=('euronews','econotimes','aljazeera','dawn.com','reuters','apnews','bbc.','theguardian','devex','thenewhumanitarian','cnn.','nytimes','france24','dw.com','afp.')
    data_src=[t for t,h in srcs if not any(n in h for n in NEWS)];news_src=[t for t,h in srcs if any(n in h for n in NEWS)]
    try: import qrcode
    except ImportError: os.system('pip install -q qrcode --break-system-packages'); import qrcode

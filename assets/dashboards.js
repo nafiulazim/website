@@ -11,6 +11,8 @@ window.DDW_TOPICS = {
 };
 window.DDW_REGIONS = { global: "Global", asiapac: "Asia-Pacific", africa: "Africa", mena: "Middle East & North Africa", latam: "Latin America & Caribbean", europe: "Europe" };
 window.DDW = [
+  { n: 9, title: "2026 in data: hunger and child deaths fell. Aid fell a record 20.5%.", url: "/devdataweekly/issues/2026-12-23-2026-development-data-recap/", date: "2026-12-23",
+    topic: "health", also: ["gender", "finance"], region: "global", summary: "Year in review: ten charts on maternal health, child survival, climate, hunger, poverty, femicide, malaria and aid." },
   { n: 8, title: "117.8M forcibly displaced in 2025. 39% of refugees are children.", url: "/devdataweekly/issues/2026-12-16-forced-displacement-refugees/", date: "2026-12-16",
     topic: "migration", also: ["humanitarian", "children"], region: "global", summary: "Refugees by age and sex, top host countries, 2025 returns, resettlement and deaths on migration routes." },
   { n: 7, title: "2027 aid appeal: $37B for 148M people. 35% went unreached in 2026.", url: "/devdataweekly/issues/2026-12-09-global-humanitarian-overview-2027/", date: "2026-12-09",
